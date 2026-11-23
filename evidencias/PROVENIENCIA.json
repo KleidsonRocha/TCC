@@ -22168,6 +22168,96 @@
       "source": ".tmp\\eval\\revisao_371_recebida_20261027_ff890a78664b\\conteudo\\metricas_por_configuracao.json",
       "sha256": "8885e685ec41317e3ec318b62bb91be7707a0a1d0922309ea1004ac7be614ff3",
       "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/comparison_original_20260417.md",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/comparison_original_20260417.md",
+      "sha256": "c1b6a43ce9629973a1b52a83d2675bd0577e554f35dffaef67b1139b89270f1f",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/llama3_1_8b/eval_report.json",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/llama3_1_8b/eval_report.json",
+      "sha256": "b515ae726bd4d9f5343b9f564dd2784ab598c42bb4f4f7a7f15fa04c73581e85",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/llama3_1_8b/eval_report.md",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/llama3_1_8b/eval_report.md",
+      "sha256": "ec80a482ed244b4d1e5e4de17ad53ff8b96487abd5c42229387b4f09ecd05613",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/llama3_1_8b/real_battery.json",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/llama3_1_8b/real_battery.json",
+      "sha256": "b022b792696d6821fe0db6fbb4c97e41f394109f45dbab32dc603d7a8cd11352",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/llama3_1_8b/real_battery.md",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/llama3_1_8b/real_battery.md",
+      "sha256": "8b934545cd95c14939a87a46e1e6ef4d3281e7dd4d8f4962df5c0f346c497a0c",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/qwen2_5_7b/eval_report.json",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/qwen2_5_7b/eval_report.json",
+      "sha256": "fa48c71dae99d513119bf07fb6e54d3f4a4b7ceeea29a620619a7d9462541180",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/qwen2_5_7b/eval_report.md",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/qwen2_5_7b/eval_report.md",
+      "sha256": "cf94ada801fa2bcc224b5b501950bf3b2a9a2a38564b2ec9845eee634f922520",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/qwen2_5_7b/real_battery.json",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/qwen2_5_7b/real_battery.json",
+      "sha256": "2e9575391c92ad06627137a7a7f773112204c143c691d2ba1dd5936b0532a7c7",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/qwen2_5_7b/real_battery.md",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/qwen2_5_7b/real_battery.md",
+      "sha256": "4344bdb65a64b48764dc9988efc8dbcde0acd7a12a3566abeb37c9f4cba300be",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/qwen3_8b/eval_report.json",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/qwen3_8b/eval_report.json",
+      "sha256": "ef954bacc560d16a003736bdb3e6f178a12882c81c08a06da11ae4123dd1ca84",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/qwen3_8b/eval_report.md",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/qwen3_8b/eval_report.md",
+      "sha256": "20997c1c09f30316823d54cb2c1404c66d6d1094ac28e10b136d4482d4432654",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/qwen3_8b/real_battery.json",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/qwen3_8b/real_battery.json",
+      "sha256": "55d101e0085de58db5f4b1cc658091098cdbf7159c29a19783f49654ceb7eb81",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/fontes_modelos/qwen3_8b/real_battery.md",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/fontes_modelos/qwen3_8b/real_battery.md",
+      "sha256": "0731e2f5bc976efeac01ea0f962a38d5721ef3f2908f76ae7dfa27f142937300",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/metricas_e_condicoes.json",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/metricas_e_condicoes.json",
+      "sha256": "0ccc756c26aa841363143272f545ba02969a9baa3263daa928525767c933a563",
+      "unchanged": true
+    },
+    {
+      "published": "07_selecao_modelos_abril/metricas_modelos.csv",
+      "source": ".tmp/Documents/modelos_e_conferencia_profissional_20261117/metricas_modelos.csv",
+      "sha256": "399148c15d2be73eda178d06b414ac8e6a2161d9474bfd0808b7dd88f8f9f74e",
+      "unchanged": true
     }
   ],
   "editorial_revision": {
@@ -22176,5 +22266,18 @@
     "canonical_methodology": "METODOLOGIA_DA_REVISAO.md",
     "previous_version_git_commit": "baee5e656e37b94e66a19af5a05ac31d5cb537fc",
     "historical_table_numbers_preserved": true
+  },
+  "numbering_revision": {
+    "date": "2026-11-23",
+    "article_tables": {
+      "8": "ablation",
+      "9": "rubrics",
+      "10": "April model selection",
+      "11": "base vs LoRA",
+      "12": "triage"
+    },
+    "historical_archives_and_certificate_unchanged": true,
+    "article_table_13_model_directory_index": "03_fine_tuning/README.md",
+    "received_documentation_origin": "Editorial documentation assisted by AI, not original individual professional reports."
   }
 }

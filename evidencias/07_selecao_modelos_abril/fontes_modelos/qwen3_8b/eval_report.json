@@ -1,0 +1,408 @@
+{
+  "settings": {
+    "llm_model": "qwen3:8b",
+    "llm_num_predict": 220,
+    "llm_base_url": "http://ollama:11434",
+    "catalog_db_enabled": true,
+    "erp_db_enabled": true
+  },
+  "mvp_dataset": "docs/assets/datasets/pre_search_eval_dataset_mvp.json",
+  "golden_dataset": "docs/assets/datasets/pre_search_num_predict_golden_set.json",
+  "mvp_eval": {
+    "dataset": "docs/assets/datasets/pre_search_eval_dataset_mvp.json",
+    "dataset_size": 20,
+    "decision_accuracy_pct": 15.0,
+    "slot_extraction_accuracy_pct": 67.92,
+    "next_question_utility_pct": 25.0,
+    "failed_cases": [
+      {
+        "message_text": "bandenja ecosport 2008",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [
+          {
+            "slot": "part_query",
+            "expected": "bandeja",
+            "actual": "bandejas"
+          }
+        ],
+        "next_question_expected_key": "engine",
+        "next_question_actual_key": "axle"
+      },
+      {
+        "message_text": "bandeja ecosport",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [
+          {
+            "slot": "part_query",
+            "expected": "bandeja",
+            "actual": "bandejas"
+          }
+        ],
+        "next_question_expected_key": "vehicle_year",
+        "next_question_actual_key": "axle"
+      },
+      {
+        "message_text": "bandeja esq ecosport 2008",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [
+          {
+            "slot": "part_query",
+            "expected": "bandeja",
+            "actual": "bandejas"
+          }
+        ],
+        "next_question_expected_key": "engine",
+        "next_question_actual_key": "axle"
+      },
+      {
+        "message_text": "filtro oleo gol 2015",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [],
+        "next_question_expected_key": null,
+        "next_question_actual_key": "axle"
+      },
+      {
+        "message_text": "filtro ar gol",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [
+          {
+            "slot": "part_query",
+            "expected": "filtro de ar",
+            "actual": null
+          }
+        ],
+        "next_question_expected_key": "vehicle_year",
+        "next_question_actual_key": "part_query"
+      },
+      {
+        "message_text": "pastilha freio onix 2018",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [
+          {
+            "slot": "part_query",
+            "expected": "pastilha de freio",
+            "actual": "pastilhas de freio"
+          }
+        ],
+        "next_question_expected_key": "position",
+        "next_question_actual_key": "engine"
+      },
+      {
+        "message_text": "amortecedor corolla 2014 dianteiro",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [
+          {
+            "slot": "part_query",
+            "expected": "amortecedor",
+            "actual": "amortecedores suspensao"
+          }
+        ],
+        "next_question_expected_key": "side",
+        "next_question_actual_key": "side"
+      },
+      {
+        "message_text": "coxim motor civic",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [
+          {
+            "slot": "part_query",
+            "expected": "coxim motor",
+            "actual": "coxins"
+          }
+        ],
+        "next_question_expected_key": "vehicle_year",
+        "next_question_actual_key": "axle"
+      },
+      {
+        "message_text": "bomba combustivel s10 2012",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [
+          {
+            "slot": "part_query",
+            "expected": "bomba combustivel",
+            "actual": "bombas"
+          }
+        ],
+        "next_question_expected_key": null,
+        "next_question_actual_key": "axle"
+      },
+      {
+        "message_text": "rolamento roda palio 2009",
+        "expected_decision": "search",
+        "actual_decision": "ask",
+        "criteria_failures": [
+          {
+            "slot": "part_query",
+            "expected": "rolamento roda",
+            "actual": "rolamento de roda"
+          }
+        ],
+        "next_question_expected_key": "position",
+        "next_question_actual_key": "engine"
+      }
+    ]
+  },
+  "golden_benchmark": {
+    "model_name": "qwen3:8b",
+    "num_predict": 220,
+    "cases_total": 13,
+    "case_pass_pct": 100.0,
+    "decision_accuracy_pct": 100.0,
+    "criteria_accuracy_pct": 100.0,
+    "missing_fields_accuracy_pct": 100.0,
+    "next_question_key_accuracy_pct": 100.0,
+    "latency_avg_ms": 45242.11,
+    "latency_p50_ms": 47452.82,
+    "latency_p95_ms": 49567.98,
+    "cases": [
+      {
+        "id": "ask_no_part",
+        "latency_ms": 37681.84,
+        "expected_decision": "ask",
+        "actual_decision": "ask",
+        "expected_next_question_key": "part_query",
+        "actual_next_question_key": "part_query",
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {},
+        "actual_missing_fields": [
+          "part_query",
+          "part_code"
+        ]
+      },
+      {
+        "id": "ask_part_only_vehicle_model",
+        "latency_ms": 40973.67,
+        "expected_decision": "ask",
+        "actual_decision": "ask",
+        "expected_next_question_key": "vehicle_model",
+        "actual_next_question_key": "vehicle_model",
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "bandejas"
+        },
+        "actual_missing_fields": [
+          "vehicle_model"
+        ]
+      },
+      {
+        "id": "search_part_code",
+        "latency_ms": 32511.13,
+        "expected_decision": "search",
+        "actual_decision": "search",
+        "expected_next_question_key": null,
+        "actual_next_question_key": null,
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_code": "AB-1234"
+        },
+        "actual_missing_fields": []
+      },
+      {
+        "id": "ask_bandejas_axle",
+        "latency_ms": 49567.98,
+        "expected_decision": "ask",
+        "actual_decision": "ask",
+        "expected_next_question_key": "axle",
+        "actual_next_question_key": "axle",
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "bandejas",
+          "vehicle_model": "Ecosport",
+          "vehicle_year": 2008
+        },
+        "actual_missing_fields": [
+          "axle"
+        ]
+      },
+      {
+        "id": "search_bandejas_axle",
+        "latency_ms": 45987.95,
+        "expected_decision": "search",
+        "actual_decision": "search",
+        "expected_next_question_key": null,
+        "actual_next_question_key": null,
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "bandejas",
+          "vehicle_model": "Ecosport",
+          "vehicle_year": 2008,
+          "position": "front",
+          "axle": "front"
+        },
+        "actual_missing_fields": []
+      },
+      {
+        "id": "ask_correia_side",
+        "latency_ms": 49328.43,
+        "expected_decision": "ask",
+        "actual_decision": "ask",
+        "expected_next_question_key": "side",
+        "actual_next_question_key": "side",
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "correia de comando",
+          "vehicle_model": "Gol",
+          "vehicle_year": 2010
+        },
+        "actual_missing_fields": [
+          "side"
+        ]
+      },
+      {
+        "id": "search_correia_side",
+        "latency_ms": 42691.25,
+        "expected_decision": "search",
+        "actual_decision": "search",
+        "expected_next_question_key": null,
+        "actual_next_question_key": null,
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "correia de comando",
+          "vehicle_model": "Gol",
+          "vehicle_year": 2010,
+          "side": "left"
+        },
+        "actual_missing_fields": []
+      },
+      {
+        "id": "ask_radiador_engine",
+        "latency_ms": 47876.75,
+        "expected_decision": "ask",
+        "actual_decision": "ask",
+        "expected_next_question_key": "engine",
+        "actual_next_question_key": "engine",
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "radiador",
+          "vehicle_model": "Gol",
+          "vehicle_year": 2010
+        },
+        "actual_missing_fields": [
+          "engine"
+        ]
+      },
+      {
+        "id": "search_radiador_engine",
+        "latency_ms": 47452.82,
+        "expected_decision": "search",
+        "actual_decision": "search",
+        "expected_next_question_key": null,
+        "actual_next_question_key": null,
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "radiador",
+          "vehicle_model": "Gol",
+          "vehicle_year": 2010,
+          "engine": "1.6",
+          "quantity": 1
+        },
+        "actual_missing_fields": []
+      },
+      {
+        "id": "ask_bico_side",
+        "latency_ms": 50478.83,
+        "expected_decision": "ask",
+        "actual_decision": "ask",
+        "expected_next_question_key": "side",
+        "actual_next_question_key": "side",
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "bico injetor",
+          "vehicle_model": "Gol",
+          "vehicle_year": 2010
+        },
+        "actual_missing_fields": [
+          "side"
+        ]
+      },
+      {
+        "id": "search_bico_side",
+        "latency_ms": 46041.38,
+        "expected_decision": "search",
+        "actual_decision": "search",
+        "expected_next_question_key": null,
+        "actual_next_question_key": null,
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "bico injetor",
+          "vehicle_model": "Gol",
+          "vehicle_year": 2010,
+          "side": "right"
+        },
+        "actual_missing_fields": []
+      },
+      {
+        "id": "search_context_engine",
+        "latency_ms": 49448.77,
+        "expected_decision": "search",
+        "actual_decision": "search",
+        "expected_next_question_key": null,
+        "actual_next_question_key": null,
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "radiador",
+          "vehicle_model": "Gol",
+          "vehicle_year": 2010,
+          "engine": "1.6",
+          "quantity": 1
+        },
+        "actual_missing_fields": []
+      },
+      {
+        "id": "search_context_axle",
+        "latency_ms": 48106.67,
+        "expected_decision": "search",
+        "actual_decision": "search",
+        "expected_next_question_key": null,
+        "actual_next_question_key": null,
+        "criteria_failures": [],
+        "missing_failures": [],
+        "case_pass": true,
+        "actual_criteria": {
+          "part_query": "bandejas",
+          "vehicle_model": "Ecosport",
+          "vehicle_year": 2008,
+          "position": "front",
+          "axle": "front"
+        },
+        "actual_missing_fields": []
+      }
+    ],
+    "dataset": "docs/assets/datasets/pre_search_num_predict_golden_set.json"
+  },
+  "num_predict_sweep": null,
+  "real_battery": null
+}

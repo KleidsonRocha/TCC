@@ -1,0 +1,159 @@
+{
+  "organized_on": "2026-11-17",
+  "historical_report_date": "2026-04-17",
+  "models_complete": [
+    {
+      "model": "Qwen2.5:7B",
+      "mvp_cases": 20,
+      "mvp_decision_pct": 35.0,
+      "mvp_slot_pct": 71.7,
+      "mvp_next_question_pct": 25.0,
+      "golden_cases": 13,
+      "golden_passes": 13,
+      "golden_pass_pct": 100.0,
+      "golden_decision_pct": 100.0,
+      "golden_criteria_pct": 100.0,
+      "golden_missing_pct": 100.0,
+      "golden_next_question_pct": 100.0,
+      "golden_mean_s": 33.49607,
+      "golden_p50_s": 32.82835,
+      "golden_p95_s": 37.8641,
+      "real_cases": 50,
+      "real_http_200": 48,
+      "real_http_400_validation_controls": 2,
+      "real_mean_s": 55.237989999999996,
+      "real_max_s": 94.06219999999999,
+      "real_request_info": 18,
+      "real_show_items": 24,
+      "real_handoff": 6,
+      "settings_recorded": {
+        "llm_model": "qwen2.5:7b",
+        "llm_num_predict": 220,
+        "llm_base_url": "http://ollama:11434",
+        "catalog_db_enabled": true,
+        "erp_db_enabled": true
+      }
+    },
+    {
+      "model": "Qwen3:8B",
+      "mvp_cases": 20,
+      "mvp_decision_pct": 15.0,
+      "mvp_slot_pct": 67.92,
+      "mvp_next_question_pct": 25.0,
+      "golden_cases": 13,
+      "golden_passes": 13,
+      "golden_pass_pct": 100.0,
+      "golden_decision_pct": 100.0,
+      "golden_criteria_pct": 100.0,
+      "golden_missing_pct": 100.0,
+      "golden_next_question_pct": 100.0,
+      "golden_mean_s": 45.242110000000004,
+      "golden_p50_s": 47.45282,
+      "golden_p95_s": 49.567980000000006,
+      "real_cases": 50,
+      "real_http_200": 48,
+      "real_http_400_validation_controls": 2,
+      "real_mean_s": 45.98743,
+      "real_max_s": 76.40247000000001,
+      "real_request_info": 22,
+      "real_show_items": 21,
+      "real_handoff": 5,
+      "settings_recorded": {
+        "llm_model": "qwen3:8b",
+        "llm_num_predict": 220,
+        "llm_base_url": "http://ollama:11434",
+        "catalog_db_enabled": true,
+        "erp_db_enabled": true
+      }
+    },
+    {
+      "model": "Llama3.1:8B",
+      "mvp_cases": 20,
+      "mvp_decision_pct": 20.0,
+      "mvp_slot_pct": 67.92,
+      "mvp_next_question_pct": 31.25,
+      "golden_cases": 13,
+      "golden_passes": 11,
+      "golden_pass_pct": 84.62,
+      "golden_decision_pct": 100.0,
+      "golden_criteria_pct": 100.0,
+      "golden_missing_pct": 83.33,
+      "golden_next_question_pct": 84.62,
+      "golden_mean_s": 39.90092,
+      "golden_p50_s": 38.22469,
+      "golden_p95_s": 53.94287,
+      "real_cases": 50,
+      "real_http_200": 48,
+      "real_http_400_validation_controls": 2,
+      "real_mean_s": 43.567389999999996,
+      "real_max_s": 78.73360000000001,
+      "real_request_info": 22,
+      "real_show_items": 20,
+      "real_handoff": 6,
+      "settings_recorded": {
+        "llm_model": "llama3.1:8b",
+        "llm_num_predict": 220,
+        "llm_base_url": "http://ollama:11434",
+        "catalog_db_enabled": true,
+        "erp_db_enabled": true
+      }
+    }
+  ],
+  "gemma3_12b": {
+    "completed": false,
+    "primary_row_logs_located": false,
+    "evidence": "Historical comparison.md reports interruption after observed calls around 185-203 seconds; full 50-case run estimated above 2h30.",
+    "comparable_accuracy": null
+  },
+  "verification": [
+    {
+      "model": "Qwen2.5:7B",
+      "raw_battery_count": 50,
+      "raw_status_counts": {
+        "200": 48,
+        "400": 2
+      },
+      "golden_passes_recounted": 13,
+      "golden_total": 13,
+      "battery_mean_ms_recomputed": 55237.99,
+      "mvp_full_recalculation": false,
+      "mvp_note": "Aggregate and failure sample preserved, not complete raw outputs for all 20 cases."
+    },
+    {
+      "model": "Qwen3:8B",
+      "raw_battery_count": 50,
+      "raw_status_counts": {
+        "200": 48,
+        "400": 2
+      },
+      "golden_passes_recounted": 13,
+      "golden_total": 13,
+      "battery_mean_ms_recomputed": 45987.43,
+      "mvp_full_recalculation": false,
+      "mvp_note": "Aggregate and failure sample preserved, not complete raw outputs for all 20 cases."
+    },
+    {
+      "model": "Llama3.1:8B",
+      "raw_battery_count": 50,
+      "raw_status_counts": {
+        "200": 48,
+        "400": 2
+      },
+      "golden_passes_recounted": 11,
+      "golden_total": 13,
+      "battery_mean_ms_recomputed": 43567.39,
+      "mvp_full_recalculation": false,
+      "mvp_note": "Aggregate and failure sample preserved, not complete raw outputs for all 20 cases."
+    }
+  ],
+  "same_case_ids_and_user_messages_in_three_batteries": true,
+  "not_recorded_in_located_experiment_files": [
+    "exact CPU/GPU/RAM hardware",
+    "immutable model digests and quantization",
+    "temperature/context/thread settings for this historical run",
+    "exact source commit and snapshot hash",
+    "independent repetitions and controlled warmup/caching",
+    "complete standalone Gemma3 run"
+  ],
+  "choice": "Qwen2.5 retained as conservative baseline: higher reported MVP decision/slot results and equal golden pass. Qwen3 was recommended as quality/latency candidate in the original report; Qwen2.5 was not fastest or universally best."
+}

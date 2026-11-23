@@ -44,6 +44,10 @@
       "sha256": "22975765ecf7f43cfbac46957a7ffd840276d379391cac3bd315f07bf6f1a996",
       "bytes": 603
     },
+    "03_fine_tuning/README.md": {
+      "sha256": "4e03199f90832e0fd4004ec0e1120267388cbb7757423d783e2b393df882d8ca",
+      "bytes": 784
+    },
     "03_fine_tuning/registros_20261019.zip": {
       "sha256": "2a417ebd0f13d2857909f295415e7608101dc51c7b0e19311230f34b9ea42307",
       "bytes": 3184033
@@ -96,33 +100,73 @@
       "sha256": "a70c5ba3890a7a835f3e428e88d766078a12ed5c7c718a5d414b49dcb729f058",
       "bytes": 1057
     },
+    "07_selecao_modelos_abril/fontes_modelos/comparison_original_20260417.md": {
+      "sha256": "c1b6a43ce9629973a1b52a83d2675bd0577e554f35dffaef67b1139b89270f1f",
+      "bytes": 3722
+    },
+    "07_selecao_modelos_abril/fontes_modelos/llama3_1_8b/eval_report.json": {
+      "sha256": "b515ae726bd4d9f5343b9f564dd2784ab598c42bb4f4f7a7f15fa04c73581e85",
+      "bytes": 12303
+    },
+    "07_selecao_modelos_abril/fontes_modelos/llama3_1_8b/eval_report.md": {
+      "sha256": "ec80a482ed244b4d1e5e4de17ad53ff8b96487abd5c42229387b4f09ecd05613",
+      "bytes": 1970
+    },
+    "07_selecao_modelos_abril/fontes_modelos/llama3_1_8b/real_battery.json": {
+      "sha256": "b022b792696d6821fe0db6fbb4c97e41f394109f45dbab32dc603d7a8cd11352",
+      "bytes": 207157
+    },
+    "07_selecao_modelos_abril/fontes_modelos/llama3_1_8b/real_battery.md": {
+      "sha256": "8b934545cd95c14939a87a46e1e6ef4d3281e7dd4d8f4962df5c0f346c497a0c",
+      "bytes": 71971
+    },
+    "07_selecao_modelos_abril/fontes_modelos/qwen2_5_7b/eval_report.json": {
+      "sha256": "fa48c71dae99d513119bf07fb6e54d3f4a4b7ceeea29a620619a7d9462541180",
+      "bytes": 17397
+    },
+    "07_selecao_modelos_abril/fontes_modelos/qwen2_5_7b/eval_report.md": {
+      "sha256": "cf94ada801fa2bcc224b5b501950bf3b2a9a2a38564b2ec9845eee634f922520",
+      "bytes": 3691
+    },
+    "07_selecao_modelos_abril/fontes_modelos/qwen2_5_7b/real_battery.json": {
+      "sha256": "2e9575391c92ad06627137a7a7f773112204c143c691d2ba1dd5936b0532a7c7",
+      "bytes": 221490
+    },
+    "07_selecao_modelos_abril/fontes_modelos/qwen2_5_7b/real_battery.md": {
+      "sha256": "4344bdb65a64b48764dc9988efc8dbcde0acd7a12a3566abeb37c9f4cba300be",
+      "bytes": 80014
+    },
+    "07_selecao_modelos_abril/fontes_modelos/qwen3_8b/eval_report.json": {
+      "sha256": "ef954bacc560d16a003736bdb3e6f178a12882c81c08a06da11ae4123dd1ca84",
+      "bytes": 12083
+    },
+    "07_selecao_modelos_abril/fontes_modelos/qwen3_8b/eval_report.md": {
+      "sha256": "20997c1c09f30316823d54cb2c1404c66d6d1094ac28e10b136d4482d4432654",
+      "bytes": 1963
+    },
+    "07_selecao_modelos_abril/fontes_modelos/qwen3_8b/real_battery.json": {
+      "sha256": "55d101e0085de58db5f4b1cc658091098cdbf7159c29a19783f49654ceb7eb81",
+      "bytes": 209625
+    },
+    "07_selecao_modelos_abril/fontes_modelos/qwen3_8b/real_battery.md": {
+      "sha256": "0731e2f5bc976efeac01ea0f962a38d5721ef3f2908f76ae7dfa27f142937300",
+      "bytes": 73545
+    },
+    "07_selecao_modelos_abril/metricas_e_condicoes.json": {
+      "sha256": "0ccc756c26aa841363143272f545ba02969a9baa3263daa928525767c933a563",
+      "bytes": 5321
+    },
+    "07_selecao_modelos_abril/metricas_modelos.csv": {
+      "sha256": "399148c15d2be73eda178d06b414ac8e6a2161d9474bfd0808b7dd88f8f9f74e",
+      "bytes": 817
+    },
+    "07_selecao_modelos_abril/README.md": {
+      "sha256": "cd231618e7970c4593121a84334dab6699799c2d182e42379db537b3e62e8cf0",
+      "bytes": 2904
+    },
     "ADENDO_RECONCILIACAO.md": {
-      "sha256": "a7a56bdbe5e2e06075cdfaab472bdc9fa6a45c3d7f258b2755d131f907078f4f",
-      "bytes": 3414
-    },
-    "CONFERENCIA_PUBLICACAO.json": {
-      "sha256": "770c342fc01d5642364b00cb48f5ba4db90fbadb4483e9ee2db4f1b6912216b7",
-      "bytes": 1339
-    },
-    "METODOLOGIA_DA_REVISAO.md": {
-      "sha256": "fcf3e7457f107aa95548c23e8f893581165e147ed00ba8090e18e83e47fd46fb",
-      "bytes": 6595
-    },
-    "PROVENIENCIA.json": {
-      "sha256": "3595eb8a6c65803b7fdfdfcee8a2458188041b2dc50521d01fa2c3caa1066660",
-      "bytes": 1163078
-    },
-    "README.md": {
-      "sha256": "d6931480eab5f04c027f793e63c8a4530913e42c9c6218db0cfcd32fead2411a",
-      "bytes": 11262
-    },
-    "REVISAO_DADOS.json": {
-      "sha256": "236893a95423ca9946efbe57379344a251952ab3223fe1048696d18c9a1d8388",
-      "bytes": 1326
-    },
-    "VERSAO_EXPERIMENTAL.json": {
-      "sha256": "b9b38a7f9ee57ff0cc0b5aabdef5f2eac2e692d71075d36e8bb4cb78243e8926",
-      "bytes": 41250
+      "sha256": "b4a029460a9b5047bc8e9136985a68c6f77822ae49b3756564ae612558511c7e",
+      "bytes": 3598
     },
     "catalogo_20261019/applications.csv.gz": {
       "sha256": "61d36c7be048374fbfea617ff4abd17d1f839ef2dec8328b96f812f30d207915",
@@ -140,9 +184,17 @@
       "sha256": "686be35d207240d2370b2e0ed72cbf601187fedaa39fb5e102d0541b25eae7da",
       "bytes": 170
     },
+    "CONFERENCIA_PUBLICACAO.json": {
+      "sha256": "770c342fc01d5642364b00cb48f5ba4db90fbadb4483e9ee2db4f1b6912216b7",
+      "bytes": 1339
+    },
     "documentacao_recebida/AUDITORIA_DA_REVISAO.json": {
       "sha256": "044f6553d24ef807292be3b37588d2f6568e43505b39d54fe7b245afe8accdfa",
       "bytes": 8893
+    },
+    "documentacao_recebida/README.md": {
+      "sha256": "4b15ec2183eb4601dd047f2537f95b223196060d5946b2be6fd3a68e5d1f5e38",
+      "bytes": 1179
     },
     "documentacao_recebida/REGISTRO_DA_REVISAO_PROFISSIONAL.json": {
       "sha256": "830d39238ded6e362d6c460d15a35cd0e80e9311e2f869a7664f69cce49c842d",
@@ -152,13 +204,29 @@
       "sha256": "70c4e48c56ca935aa98b02d85e2f400714c31a709f77a596cad407a0b50f4d02",
       "bytes": 7338
     },
+    "METODOLOGIA_DA_REVISAO.md": {
+      "sha256": "6c1117f4d17eac7f01026a6d60798db86ebe1303dae08751b45bfeac30d10ace",
+      "bytes": 3599
+    },
+    "PROVENIENCIA.json": {
+      "sha256": "aa3dac534a4d12c211c1db0fdebea19a41add8de5303fa68b90e89aa84a80303",
+      "bytes": 1168548
+    },
+    "README.md": {
+      "sha256": "6015560d85d2471aa86ebd068e4d1ad557bb4c1294df95f5c857754154d67ddd",
+      "bytes": 11976
+    },
     "reproducao/conferir_proveniencia_revisao.py": {
       "sha256": "9fc0c93fa7991c36fa91a475e272aeacdb8f624e60f9daaae852689d2f285458",
       "bytes": 3372
     },
     "reproducao/conferir_resultados.py": {
-      "sha256": "b427a907bc3e640d132df525cb9851a384218b4b741e9eec35e7ed16b593aad9",
-      "bytes": 10344
+      "sha256": "aee1853211649c62b45188ffdfb1e3af3f6c058d8b606008ee8072824f673ffc",
+      "bytes": 10578
+    },
+    "reproducao/conferir_selecao_modelos.py": {
+      "sha256": "c56e4a20ef8981df336984a675b9490f89bafb614c8e102eed28891e22cb3a85",
+      "bytes": 2985
     },
     "reproducao/rubricas/avaliar_371.py": {
       "sha256": "641d72409a98f0d37af94bef70178298996a49af458952d893f8117449de6267",
@@ -176,13 +244,21 @@
       "sha256": "922ee7ab7ba0ab37d14494e6176f4fb13f12befed71bbd7d839866a3c9dc3144",
       "bytes": 3563
     },
-    "rubricas/RELATORIO_371.md": {
-      "sha256": "fbfdcde4fca974ba90889760a1cfb6d8dfd890842d62de7405a643d2683794dd",
-      "bytes": 12732
+    "REVISAO_DADOS.json": {
+      "sha256": "236893a95423ca9946efbe57379344a251952ab3223fe1048696d18c9a1d8388",
+      "bytes": 1326
     },
     "rubricas/metricas_por_configuracao.json": {
       "sha256": "8885e685ec41317e3ec318b62bb91be7707a0a1d0922309ea1004ac7be614ff3",
       "bytes": 5601
+    },
+    "rubricas/RELATORIO_371.md": {
+      "sha256": "fbfdcde4fca974ba90889760a1cfb6d8dfd890842d62de7405a643d2683794dd",
+      "bytes": 12732
+    },
+    "VERSAO_EXPERIMENTAL.json": {
+      "sha256": "b9b38a7f9ee57ff0cc0b5aabdef5f2eac2e692d71075d36e8bb4cb78243e8926",
+      "bytes": 41250
     }
   },
   "editorial_revision_date": "2026-11-23"

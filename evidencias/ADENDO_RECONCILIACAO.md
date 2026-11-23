@@ -17,18 +17,21 @@ avaliações desses profissionais.
 - Tabela 7: comparação qualitativa relatada no artigo. As saídas completas do
   Elasticsearch de 05/10 não foram localizadas; não se atribui reprodutibilidade
   quantitativa a essa comparação.
-- Tabelas 8 e 9: modelo base e adapter LoRA BF16 no experimento de 19/10. A
+- Tabelas 11 e 12: modelo base e adapter LoRA BF16 no experimento de 19/10. A
   triagem cadastral não é acurácia comercial. QLoRA e promoção do adapter no
   Ollama não são entregas desse experimento.
-- Tabela 10: três repetições, duas condições e 568 IDs por repetição/condição,
+- Tabela 8: três repetições, duas condições e 568 IDs por repetição/condição,
   totalizando 3.408 registros. A LLM participou de 45/371 conversas em H; esse
   número não se confunde com os 71/371 da comparação de fine-tuning anterior.
-- Tabela 11, na numeração histórica da publicação: três rubricas auxiliares
+- Tabela 9: três rubricas auxiliares
   retrospectivas, com perfis fictícios por IA. Os metadados originais foram
   preservados. Não há vínculo de notas individuais, cegamento ou independência
   documentados que permita rebatizar essas séries como avaliações dos
-  profissionais. No artigo fornecido em 23/11, as rubricas estão na Tabela 9;
-  os rótulos históricos de arquivos e verificações não foram renumerados.
+  profissionais. Os ZIPs e certificados de 17/11 preservam a numeração
+  histórica; o README e o conferidor seguem a numeração atual.
+- Tabela 10: seleção histórica de abril, agora em `07_selecao_modelos_abril/`,
+  também acessível pelo índice de `03_fine_tuning/` citado na Tabela 13.
+  MVP apenas agregado e Gemma não concluído; não se inventaram condições ausentes.
 
 A fonte cadastral também precisa ser distinguida do código: os objetos LFS de
 contingência do commit são de 14/09 (1.776.907 aplicações), enquanto o laboratório

@@ -1,0 +1,4 @@
+﻿model,mvp_cases,mvp_decision_pct,mvp_slot_pct,mvp_next_question_pct,golden_cases,golden_passes,golden_pass_pct,golden_decision_pct,golden_criteria_pct,golden_missing_pct,golden_next_question_pct,golden_mean_s,golden_p50_s,golden_p95_s,real_cases,real_http_200,real_http_400_validation_controls,real_mean_s,real_max_s,real_request_info,real_show_items,real_handoff
+Qwen2.5:7B,20,35.0,71.7,25.0,13,13,100.0,100.0,100.0,100.0,100.0,33.49607,32.82835,37.8641,50,48,2,55.237989999999996,94.06219999999999,18,24,6
+Qwen3:8B,20,15.0,67.92,25.0,13,13,100.0,100.0,100.0,100.0,100.0,45.242110000000004,47.45282,49.567980000000006,50,48,2,45.98743,76.40247000000001,22,21,5
+Llama3.1:8B,20,20.0,67.92,31.25,13,11,84.62,100.0,100.0,83.33,84.62,39.90092,38.22469,53.94287,50,48,2,43.567389999999996,78.73360000000001,22,20,6

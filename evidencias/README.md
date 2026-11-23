@@ -1,4 +1,4 @@
-# Evidências e reprodução das Tabelas 5 a 11
+# Evidências e reprodução das Tabelas 5 a 12
 
 ## Origem das avaliações: descrição vigente em 23/11/2026
 
@@ -61,6 +61,11 @@ está na seção [Reprodução dos resultados](../README.md#reprodução-dos-res
   comparador original. Trata-se de outro experimento, anterior à ablação final.
 - [06_elasticsearch](06_elasticsearch/LEIA_ME.md): estado da evidência qualitativa
   da Tabela 7. As saídas originais completas não foram localizadas.
+- [07_selecao_modelos_abril](07_selecao_modelos_abril/README.md): fontes da
+  Tabela 10 e acesso pelo índice de modelos da Tabela 13; condições incompletas
+  e ausência de bateria completa do Gemma explicitadas.
+- [Documentação editorial assistida por IA](documentacao_recebida/README.md):
+  origem e alcance dos textos desta pasta, sem pareceres profissionais originais.
 - [Documentação recebida](documentacao_recebida/RESPOSTAS_PARA_O_TCC.md): adendo,
   auditoria e declaração do autor, com retificação editorial de 23/11 sobre a
   conferência profissional. Leia também a
@@ -82,11 +87,12 @@ originais sobre cópias novas, compara as métricas às arquivadas e grava
 de saída se já houver uma conferência anterior.
 
 A [conferência desta publicação](CONFERENCIA_PUBLICACAO.json) registra a
-recomputação local de 17/11/2026: Tabelas 5, 6 e 8–11 correspondentes às fontes,
+recomputação local de 17/11/2026 com a numeração antiga: Tabelas 5, 6,
+8–9 (atuais 11–12), 10 (atual 8) e 11 (atual 9),
 incluindo a reexecução das regras das rubricas. Isso não certifica a publicação
 no Forge nem recupera as saídas ausentes do Elasticsearch.
 
-Para reexecutar também as regras semânticas originais da Tabela 11:
+Para reexecutar também as regras semânticas originais da Tabela 9:
 
 ```text
 python -X utf8 evidencias/reproducao/conferir_resultados.py --recalcular --rubricas --saida .tmp/conferencia_com_rubricas
@@ -98,6 +104,11 @@ todas as contagens às originais. Recontar rótulos e reexecutar regras de rubri
 são verificações distintas; ambas são informadas separadamente no resultado.
 As rubricas são auxiliares e retrospectivas. Não representam três avaliadores
 humanos independentes nem uma adjudicação profissional por caso.
+
+A numeração vigente do README e do conferidor segue o artigo recebido em
+23/11: 8 = ablação, 9 = rubricas, 10 = seleção de abril, 11 = base/LoRA,
+12 = triagem. Os certificados e arquivos históricos preservam seus rótulos
+originais; não devem ser interpretados com a numeração atual.
 
 ## Congelamento, arquivos grandes e limites
 

@@ -119,15 +119,15 @@ def recalculate(output, include_rubrics=False):
             ranking / 'real_respond_ranking_annotations_v1.json', '--output', work / 'comparacao_ranking.md')
     assert (work / 'comparacao_ranking.md').read_bytes().replace(b'\r\n', b'\n') == (ranking / 'comparacao_ranking.md').read_bytes().replace(b'\r\n', b'\n')
     status['table_6_report_matches'] = True
-    # Tables 8-9: original aggregator and all four recorded report.json inputs.
-    work = output / 'tabelas_8_9'
+    # Tables 11-12: original aggregator and all four recorded report.json inputs.
+    work = output / 'tabelas_11_12'
     extract(EVIDENCE / '03_fine_tuning/registros_20261019.zip', work)
     expected = read(work / 'comparison_summary.json')
     execute(work / 'aggregate.py', cwd=work)
     actual = read(work / 'comparison_summary.json')
     assert without_generated(expected) == without_generated(actual), 'Fine-tuning metrics differ'
-    status['tables_8_9_match'] = True
-    # Table 10: all 3408 cases; writes the recalculation into the NEW copy.
+    status['tables_11_12_match'] = True
+    # Table 8: all 3408 cases; writes the recalculation into the NEW copy.
     work = output / 'ablacao'
     extract(EVIDENCE / '01_tecnico.zip', work)
     study = work / 'tecnico'
@@ -135,8 +135,8 @@ def recalculate(output, include_rubrics=False):
     execute(study / 'analysis/aggregate_results.py', cwd=study)
     actual = read(study / 'summary.json')
     assert without_generated(expected) == without_generated(actual), 'Final ablation metrics differ'
-    status['table_10_matches'] = True
-    # Table 11 can always be recounted from the three archived auxiliary labels.
+    status['table_8_matches'] = True
+    # Table 9 can always be recounted from the three archived auxiliary labels.
     # Re-executing the rules uses the exact separately published 19/10 snapshot.
     work = output / 'rubricas'
     extract(EVIDENCE / '02_rubricas.zip', work)
@@ -156,8 +156,8 @@ def recalculate(output, include_rubrics=False):
     for row in counted:
         ref = next(r for r in archived if r['scope'] == 'all_371' and r['persona'] == row['persona'] and r['arm'] == row['arm'])
         assert all(row.get(k, 0) == ref.get(k, 0) for k in ['adequate', 'partly', 'inadequate', 'unknown'])
-    (work / 'recontagem_tabela_11.json').write_text(json.dumps(counted, ensure_ascii=False, indent=2), encoding='utf-8')
-    status['table_11_recount_matches'] = True
+    (work / 'recontagem_tabela_9.json').write_text(json.dumps(counted, ensure_ascii=False, indent=2), encoding='utf-8')
+    status['table_9_recount_matches'] = True
     if include_rubrics:
         scripts = output / 'reexecucao_rubricas'
         shutil.copytree(EVIDENCE / 'reproducao/rubricas', scripts)
@@ -175,7 +175,10 @@ def recalculate(output, include_rubrics=False):
             subprocess.run([sys.executable, '-X', 'utf8', str(scripts / name)], cwd=scripts, env=env, check=True)
         generated = read(scripts / 'entrega/metricas_por_configuracao.json')['counts']
         assert generated == archived, 'Semantic rubric scores differ'
-        status['table_11_semantic_rules_match'] = True
+        status['table_9_semantic_rules_match'] = True
+    # Table 10: partial check of the April records; no complete MVP/Gemma rerun.
+    from conferir_selecao_modelos import verify as verify_model_selection
+    status['table_10_partial_verification'] = verify_model_selection(EVIDENCE)
     status['table_7'] = 'Qualitative historical comparison; complete original Elasticsearch outputs not located. Not recomputed.'
     (output / 'VERIFICACAO.json').write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding='utf-8')
     return status
