@@ -22109,20 +22109,29 @@
     {
       "published": "documentacao_recebida/RESPOSTAS_PARA_O_TCC.md",
       "source": ".tmp\\Documents\\adendo_avaliacao_tcc_20261027\\RESPOSTAS_PARA_O_TCC.md",
-      "sha256": "6263632c49240117b4aad0e1b95b7e6160822b206ee6c78546f2efe919b2d957",
-      "unchanged": true
+      "sha256": "70c4e48c56ca935aa98b02d85e2f400714c31a709f77a596cad407a0b50f4d02",
+      "unchanged": false,
+      "original_source_sha256": "6263632c49240117b4aad0e1b95b7e6160822b206ee6c78546f2efe919b2d957",
+      "editorial_correction_date": "2026-11-23",
+      "editorial_correction_scope": "Texto ou metadados da participação profissional, sem alteração de métricas."
     },
     {
       "published": "documentacao_recebida/AUDITORIA_DA_REVISAO.json",
       "source": ".tmp\\Documents\\adendo_avaliacao_tcc_20261027\\AUDITORIA_DA_REVISAO.json",
-      "sha256": "d32768cf7b1c01ed4bcd05de54270bbc345bcbe56dfabdc48b1d5ec7a397b0c9",
-      "unchanged": true
+      "sha256": "044f6553d24ef807292be3b37588d2f6568e43505b39d54fe7b245afe8accdfa",
+      "unchanged": false,
+      "original_source_sha256": "d32768cf7b1c01ed4bcd05de54270bbc345bcbe56dfabdc48b1d5ec7a397b0c9",
+      "editorial_correction_date": "2026-11-23",
+      "editorial_correction_scope": "Texto ou metadados da participação profissional, sem alteração de métricas."
     },
     {
       "published": "documentacao_recebida/REGISTRO_DA_REVISAO_PROFISSIONAL.json",
       "source": ".tmp\\Documents\\adendo_avaliacao_tcc_20261027\\REGISTRO_DA_REVISAO_PROFISSIONAL.json",
-      "sha256": "d436fef53e41230d5bc3583507be76d03dc96c487809817d0f4cb8fe282d6e76",
-      "unchanged": true
+      "sha256": "830d39238ded6e362d6c460d15a35cd0e80e9311e2f869a7664f69cce49c842d",
+      "unchanged": false,
+      "original_source_sha256": "d436fef53e41230d5bc3583507be76d03dc96c487809817d0f4cb8fe282d6e76",
+      "editorial_correction_date": "2026-11-23",
+      "editorial_correction_scope": "Texto ou metadados da participação profissional, sem alteração de métricas."
     },
     {
       "published": "reproducao/rubricas/avaliar_371.py",
@@ -22160,5 +22169,12 @@
       "sha256": "8885e685ec41317e3ec318b62bb91be7707a0a1d0922309ea1004ac7be614ff3",
       "unchanged": true
     }
-  ]
+  ],
+  "editorial_revision": {
+    "date": "2026-11-23",
+    "scope": "Reconciliação da descrição da participação profissional com o artigo e os slides, preservados sem edição. Escores, dados, scripts originais e arquivos ZIP não foram modificados.",
+    "canonical_methodology": "METODOLOGIA_DA_REVISAO.md",
+    "previous_version_git_commit": "baee5e656e37b94e66a19af5a05ac31d5cb537fc",
+    "historical_table_numbers_preserved": true
+  }
 }

@@ -65,6 +65,13 @@ As rubricas auxiliares não são notas individuais dos profissionais nem uma tax
 única de acerto da IA. Recalcular registros arquivados também é diferente de
 reexecutar inferência e buscas.
 
+A [descrição vigente da revisão](evidencias/METODOLOGIA_DA_REVISAO.md)
+distingue três profissionais em conferência qualitativa e discussão conjunta,
+conforme declaração do autor, das três rubricas geradas por IA com perfis
+fictícios e inspecionadas pelo autor. Não há pareceres ou cobertura individual
+documentados, nem atribuição dos escores aos profissionais. Essa descrição
+substitui a redação anterior de conferência integral por participante.
+
 **Fonte cadastral:** o snapshot experimental de 19/10 tem 52.798 produtos e
 1.779.443 aplicações. Ele difere do snapshot de contingência de 14/09 no commit
 (1.776.907 aplicações). O [manifesto experimental](evidencias/catalogo_20261019/manifest.json)

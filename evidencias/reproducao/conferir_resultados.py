@@ -57,7 +57,10 @@ def verify():
             member = f'tecnico/{folder}/{rel}'
             if member in z.namelist() and hashlib.sha256(z.read(member)).hexdigest() != entry['frozen_sha256']:
                 raise ValueError(f'Frozen source altered: {member}')
-    return {'files_verified': len(manifest['files']), 'archives': counts, 'official_case_records': len(cases)}
+    from conferir_proveniencia_revisao import verify as verify_review_provenance
+    review_provenance = verify_review_provenance(EVIDENCE)
+    return {'files_verified': len(manifest['files']), 'archives': counts,
+            'official_case_records': len(cases), 'review_provenance': review_provenance}
 
 
 def extract(archive, destination):

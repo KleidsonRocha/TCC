@@ -1,26 +1,57 @@
 {
-  "recorded_at": "2026-10-27T17:21:30.285430+00:00",
-  "source": "Informações complementares declaradas pelo autor nesta conversa em 27/10/2026",
-  "material": "Bateria comparativa D/H de 371 casos disponibilizada no pacote",
+  "schema_version": 2,
+  "recorded_at": "2026-11-23",
+  "status": "vigente; descrição declaratória alinhada ao artigo e aos slides, sem pareceres individuais",
+  "source": "Declaração atual do autor, descrita nas Seções 6.7 e 9 do artigo e nas notas dos slides 10 e 19 fornecidos em 23/11/2026.",
+  "canonical_description": "Conforme declaração do autor, três profissionais ligados ao atendimento comercial e à aplicação de peças receberam os conjuntos experimentais, analisaram os resultados e discutiram conclusões conjuntamente, em uma conferência qualitativa. Não foram preservados pareceres ou escores individuais que permitam reconstruir a contribuição e a cobertura de cada participante.",
+  "reported_human_professionals": 3,
+  "participation_type": "conferência qualitativa e discussão conjunta, conforme declaração do autor",
   "professionals": [
     {
       "id": "PROF_VENDAS",
-      "area": "Vendas de autopeças",
-      "experience_years": 10,
-      "cases_reviewed_declared": 371
+      "area_declared": "Vendas de autopeças",
+      "experience_years_declared": 10,
+      "individual_activity_documented": null,
+      "cases_reviewed_documented": null
     },
     {
       "id": "PROF_APLICACAO",
-      "area": "Aplicação de peças",
-      "experience_years": 7,
-      "cases_reviewed_declared": 371
+      "area_declared": "Aplicação de peças",
+      "experience_years_declared": 7,
+      "individual_activity_documented": null,
+      "cases_reviewed_documented": null
+    },
+    {
+      "id": "PROF_NAO_INDIVIDUALIZADO",
+      "area_declared": null,
+      "experience_years_declared": null,
+      "individual_activity_documented": null,
+      "cases_reviewed_documented": null
     }
   ],
-  "full_case_review_confirmed_by_author": true,
+  "full_case_review_documented": false,
   "exact_review_date": null,
+  "individual_reports_preserved": false,
   "blinding_documented": false,
   "independence_between_professionals_documented": false,
   "individual_scores_linked_to_the_three_exported_rubrics": false,
-  "interpretation": "A conferência integral por dois profissionais foi informada pelo autor. Não inferir três pessoas a partir das três rubricas, nem avaliação cega, concordância estatística ou adjudicação não documentadas.",
-  "archive_metadata_note": "O ZIP original declara personas e zero revisores humanos. Foi preservado sem alteração e complementado por este registro do autor; não se apagaram os metadados originais."
+  "rubrics": {
+    "origin": "geradas por IA com perfis fictícios e inspecionadas pelo autor",
+    "fictional_profiles": [
+      "Carlos — balcão",
+      "Márcia — aplicação",
+      "Renato — auditoria"
+    ],
+    "human_professional_evaluations": false,
+    "independent": false
+  },
+  "interpretation": "Não atribuir cobertura integral de casos, escores, aprovação de produtos ou concordância a qualquer participante. A origem das rubricas é distinta da participação qualitativa declarada. A função do participante adicional e a atividade de cada pessoa não podem ser reconstruídas com a documentação preservada.",
+  "supersedes": {
+    "previous_recorded_at": "2026-10-27T17:21:30.285430+00:00",
+    "git_commit": "baee5e656e37b94e66a19af5a05ac31d5cb537fc",
+    "previous_sha256": "d436fef53e41230d5bc3583507be76d03dc96c487809817d0f4cb8fe282d6e76",
+    "reason": "Substitui a atribuição anterior de revisão integral por participante pela descrição qualitativa vigente no artigo, sem inventar documentação individual."
+  },
+  "canonical_methodology": "../METODOLOGIA_DA_REVISAO.md",
+  "archive_metadata_note": "02_rubricas.zip conserva os metadados originais: três personas fictícias por IA, sem revisores humanos produzindo esses escores. A inspeção pelo autor e a discussão qualitativa não os transformam em avaliações profissionais individuais."
 }

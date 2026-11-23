@@ -2,7 +2,7 @@
   "schema_version": 1,
   "publication_date": "2026-11-17",
   "experimental_commit": "52e4d7460009d9635445c8ca69c604488b5dacef",
-  "scope": "Selected evidence files; manifest excludes itself. Original manifests preserved.",
+  "scope": "Evidências selecionadas, com manifesto excluindo a si próprio. Metadados de participação profissional reconciliados; ZIPs e resultados experimentais preservados.",
   "files": {
     "01_tecnico.zip": {
       "sha256": "04c0ccfc73db35eb1bd3ea39a54a635666a2cc5380a75c4736754c275486bc14",
@@ -97,8 +97,32 @@
       "bytes": 1057
     },
     "ADENDO_RECONCILIACAO.md": {
-      "sha256": "68ed14cb160a4190ef8345ca4b1e43026def41ea1af14fb697cd16796df8940c",
-      "bytes": 2534
+      "sha256": "a7a56bdbe5e2e06075cdfaab472bdc9fa6a45c3d7f258b2755d131f907078f4f",
+      "bytes": 3414
+    },
+    "CONFERENCIA_PUBLICACAO.json": {
+      "sha256": "770c342fc01d5642364b00cb48f5ba4db90fbadb4483e9ee2db4f1b6912216b7",
+      "bytes": 1339
+    },
+    "METODOLOGIA_DA_REVISAO.md": {
+      "sha256": "fcf3e7457f107aa95548c23e8f893581165e147ed00ba8090e18e83e47fd46fb",
+      "bytes": 6595
+    },
+    "PROVENIENCIA.json": {
+      "sha256": "3595eb8a6c65803b7fdfdfcee8a2458188041b2dc50521d01fa2c3caa1066660",
+      "bytes": 1163078
+    },
+    "README.md": {
+      "sha256": "d6931480eab5f04c027f793e63c8a4530913e42c9c6218db0cfcd32fead2411a",
+      "bytes": 11262
+    },
+    "REVISAO_DADOS.json": {
+      "sha256": "236893a95423ca9946efbe57379344a251952ab3223fe1048696d18c9a1d8388",
+      "bytes": 1326
+    },
+    "VERSAO_EXPERIMENTAL.json": {
+      "sha256": "b9b38a7f9ee57ff0cc0b5aabdef5f2eac2e692d71075d36e8bb4cb78243e8926",
+      "bytes": 41250
     },
     "catalogo_20261019/applications.csv.gz": {
       "sha256": "61d36c7be048374fbfea617ff4abd17d1f839ef2dec8328b96f812f30d207915",
@@ -116,33 +140,25 @@
       "sha256": "686be35d207240d2370b2e0ed72cbf601187fedaa39fb5e102d0541b25eae7da",
       "bytes": 170
     },
-    "CONFERENCIA_PUBLICACAO.json": {
-      "sha256": "770c342fc01d5642364b00cb48f5ba4db90fbadb4483e9ee2db4f1b6912216b7",
-      "bytes": 1339
-    },
     "documentacao_recebida/AUDITORIA_DA_REVISAO.json": {
-      "sha256": "d32768cf7b1c01ed4bcd05de54270bbc345bcbe56dfabdc48b1d5ec7a397b0c9",
-      "bytes": 7989
+      "sha256": "044f6553d24ef807292be3b37588d2f6568e43505b39d54fe7b245afe8accdfa",
+      "bytes": 8893
     },
     "documentacao_recebida/REGISTRO_DA_REVISAO_PROFISSIONAL.json": {
-      "sha256": "d436fef53e41230d5bc3583507be76d03dc96c487809817d0f4cb8fe282d6e76",
-      "bytes": 1248
+      "sha256": "830d39238ded6e362d6c460d15a35cd0e80e9311e2f869a7664f69cce49c842d",
+      "bytes": 3238
     },
     "documentacao_recebida/RESPOSTAS_PARA_O_TCC.md": {
-      "sha256": "6263632c49240117b4aad0e1b95b7e6160822b206ee6c78546f2efe919b2d957",
-      "bytes": 14277
+      "sha256": "70c4e48c56ca935aa98b02d85e2f400714c31a709f77a596cad407a0b50f4d02",
+      "bytes": 7338
     },
-    "PROVENIENCIA.json": {
-      "sha256": "ac2b6e591185420cd9d9f469eba6f55949cefa59fed29027766ac7626b6a0f87",
-      "bytes": 1161806
-    },
-    "README.md": {
-      "sha256": "4b0f99b2c916f9bec221ddf3260de22ff516022b420aaad7f2bdb5ce7dbef234",
-      "bytes": 9909
+    "reproducao/conferir_proveniencia_revisao.py": {
+      "sha256": "9fc0c93fa7991c36fa91a475e272aeacdb8f624e60f9daaae852689d2f285458",
+      "bytes": 3372
     },
     "reproducao/conferir_resultados.py": {
-      "sha256": "e0ab6a2c9c723cd020701efd7a89def62dcb9f3f58ee8a3601f6740e9f144926",
-      "bytes": 10152
+      "sha256": "b427a907bc3e640d132df525cb9851a384218b4b741e9eec35e7ed16b593aad9",
+      "bytes": 10344
     },
     "reproducao/rubricas/avaliar_371.py": {
       "sha256": "641d72409a98f0d37af94bef70178298996a49af458952d893f8117449de6267",
@@ -160,21 +176,14 @@
       "sha256": "922ee7ab7ba0ab37d14494e6176f4fb13f12befed71bbd7d839866a3c9dc3144",
       "bytes": 3563
     },
-    "REVISAO_DADOS.json": {
-      "sha256": "236893a95423ca9946efbe57379344a251952ab3223fe1048696d18c9a1d8388",
-      "bytes": 1326
-    },
-    "rubricas/metricas_por_configuracao.json": {
-      "sha256": "8885e685ec41317e3ec318b62bb91be7707a0a1d0922309ea1004ac7be614ff3",
-      "bytes": 5601
-    },
     "rubricas/RELATORIO_371.md": {
       "sha256": "fbfdcde4fca974ba90889760a1cfb6d8dfd890842d62de7405a643d2683794dd",
       "bytes": 12732
     },
-    "VERSAO_EXPERIMENTAL.json": {
-      "sha256": "b9b38a7f9ee57ff0cc0b5aabdef5f2eac2e692d71075d36e8bb4cb78243e8926",
-      "bytes": 41250
+    "rubricas/metricas_por_configuracao.json": {
+      "sha256": "8885e685ec41317e3ec318b62bb91be7707a0a1d0922309ea1004ac7be614ff3",
+      "bytes": 5601
     }
-  }
+  },
+  "editorial_revision_date": "2026-11-23"
 }

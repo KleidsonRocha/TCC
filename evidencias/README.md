@@ -1,5 +1,31 @@
 # Evidências e reprodução das Tabelas 5 a 11
 
+## Origem das avaliações: descrição vigente em 23/11/2026
+
+Leia primeiro [Metodologia da revisão](METODOLOGIA_DA_REVISAO.md). Conforme
+declaração do autor, três profissionais participaram de conferência qualitativa
+e discussão conjunta, sem pareceres ou cobertura individual documentados.
+As três rubricas foram geradas por IA com perfis fictícios e inspecionadas pelo
+autor. Não são avaliações desses profissionais. O registro profissional e o
+adendo foram retificados para preservar essa mesma descrição do artigo e dos
+slides, sem atribuir notas ou conferência integral por pessoa.
+
+Os ZIPs originais continuam preservados. Seus avisos de ausência de revisão
+humana descrevem a origem dos escores computacionais, não uma contagem de
+participantes em discussão qualitativa. Instruções de revisão futura dentro
+dos anexos históricos não constituem pareceres efetivamente realizados.
+
+O comando de conferência também verifica a coerência entre o registro
+profissional vigente, a auditoria, os perfis fictícios e as métricas originais.
+Essa verificação documental não certifica a realização da atividade profissional
+declarada. Ela pode ser executada separadamente:
+
+```text
+python -X utf8 evidencias/reproducao/conferir_proveniencia_revisao.py
+```
+
+## Publicação original
+
 Este diretório publica os registros de pesquisa antes guardados em pastas locais
 ignoradas pelo Git. O código da ablação final é o commit
 `52e4d7460009d9635445c8ca69c604488b5dacef`; a publicação das evidências é posterior.
@@ -36,7 +62,8 @@ está na seção [Reprodução dos resultados](../README.md#reprodução-dos-res
 - [06_elasticsearch](06_elasticsearch/LEIA_ME.md): estado da evidência qualitativa
   da Tabela 7. As saídas originais completas não foram localizadas.
 - [Documentação recebida](documentacao_recebida/RESPOSTAS_PARA_O_TCC.md): adendo,
-  auditoria e declaração do autor sobre a conferência profissional. Leia também a
+  auditoria e declaração do autor, com retificação editorial de 23/11 sobre a
+  conferência profissional. Leia também a
   [reconciliação de proveniência](ADENDO_RECONCILIACAO.md).
 
 ## Conferir sem GPU e sem acesso ao ERP

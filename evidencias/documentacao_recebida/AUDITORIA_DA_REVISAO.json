@@ -237,23 +237,23 @@
     "prospective_registration": false
   },
   "author_additional_information": {
-    "reported_human_professionals": 2,
-    "profiles": [
-      {
-        "area": "vendas de autopecas",
-        "experience_years": 10,
-        "cases_reviewed": 371
-      },
-      {
-        "area": "aplicacao de pecas",
-        "experience_years": 7,
-        "cases_reviewed": 371
-      }
-    ],
-    "source": "Author confirmed both professionals and full 371-case coverage in this conversation",
+    "reported_human_professionals": 3,
+    "participation_type": "conferência qualitativa e discussão conjunta, conforme declaração do autor",
+    "source": "Declaração atual do autor, descrita nas Seções 6.7 e 9 do artigo e nas notas dos slides 10 e 19 fornecidos em 23/11/2026.",
+    "current_record": "REGISTRO_DA_REVISAO_PROFISSIONAL.json",
+    "full_case_review_documented": false,
+    "individual_reports_preserved": false,
     "mutual_independence_or_blinding_documented": false,
     "individual_scores_linked_to_exported_classifications": false,
-    "interpretation": "Record the complementary professional review. Do not equate three computational perspectives with three independent people or claim an undocumented blind protocol."
+    "interpretation": "Não atribuir cobertura integral de casos, escores, aprovação de produtos ou concordância a qualquer participante. A origem das rubricas é distinta da participação qualitativa declarada. A função do participante adicional e a atividade de cada pessoa não podem ser reconstruídas com a documentação preservada."
   },
-  "scope": "Integrity, counts and traceability audit. Does not independently adjudicate mechanical compatibility or execute supplied scripts."
+  "scope": "Integrity, counts and traceability audit. Does not independently adjudicate mechanical compatibility or execute supplied scripts.",
+  "archive_provenance_scope": "Os campos human_reviewer_count=0 e human_review=false descrevem a produção dos escores originais por IA. Não contam os profissionais da conferência qualitativa declarada pelo autor.",
+  "editorial_correction": {
+    "date": "2026-11-23",
+    "scope": "Somente descrição da participação profissional e alcance dos metadados de origem. A auditoria técnica original e todas as classificações e contagens permanecem preservadas.",
+    "canonical_methodology": "../METODOLOGIA_DA_REVISAO.md",
+    "previous_sha256": "d32768cf7b1c01ed4bcd05de54270bbc345bcbe56dfabdc48b1d5ec7a397b0c9",
+    "previous_version_git_commit": "baee5e656e37b94e66a19af5a05ac31d5cb537fc"
+  }
 }
