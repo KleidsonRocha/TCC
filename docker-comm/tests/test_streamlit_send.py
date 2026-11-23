@@ -6,6 +6,7 @@ from ui import streamlit_app
 
 
 def test_streamlit_repeats_same_request_until_result_is_complete(monkeypatch) -> None:
+    monkeypatch.setattr(streamlit_app.access, "require_permission", lambda *args, **kwargs: None)
     responses = [
         httpx.Response(200, json={"status": "processing", "reply": ""}),
         httpx.Response(200, json={"status": "completed", "reply": "Resposta pronta"}),

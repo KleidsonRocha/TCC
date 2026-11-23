@@ -47,6 +47,8 @@ services:
       - --server.port=8501
       - --server.headless=true
       - --browser.gatherUsageStats=false
+    volumes:
+      - streamlit-auth:/data/ui-auth
     ports:
       - "${STREAMLIT_BIND_HOST:-127.0.0.1}:${STREAMLIT_PORT:-8501}:8501"
     depends_on:
@@ -65,3 +67,6 @@ services:
 networks:
   tcc-integration:
     name: tcc-integration
+
+volumes:
+  streamlit-auth:

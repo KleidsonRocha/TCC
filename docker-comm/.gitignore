@@ -4,4 +4,8 @@ __pycache__/
 .env
 .venvpy
 /.tmp/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
 

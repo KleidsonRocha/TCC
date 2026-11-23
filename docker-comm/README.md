@@ -60,6 +60,21 @@ docker compose up --build
 Por padrao, a API e exposta em `http://localhost:8000`.
 Interface Streamlit exposta em `http://localhost:8501`.
 
+A interface exige uma conta individual antes de carregar conversa, revisão ou
+diagnósticos. Não há senha padrão. Depois de construir a imagem, provisione o
+primeiro administrador com entrada oculta de senha:
+
+```bash
+docker compose run --rm --no-deps docker-comm-ui python -m ui.manage_users bootstrap-admin --username admin
+```
+
+Operadores acessam conversa; revisores acessam conversa e revisão; administradores
+também acessam uso e gestão de usuários. As contas ficam no volume `streamlit-auth`.
+A chave da API continua separada do login. O guia
+[Acesso à interface e implantação na VPS](docs/acesso_streamlit.md) descreve
+provisionamento, expiração, backup, recuperação e atualização sem recriar os
+demais serviços.
+
 `COMM_BIND_HOST` e `COMM_PORT` controlam somente a porta publicada no host;
 a comunicacao entre containers continua usando `http://docker-comm:8000`.
 Em uma VPS com proxy reverso, use `COMM_BIND_HOST=127.0.0.1` e uma porta local,

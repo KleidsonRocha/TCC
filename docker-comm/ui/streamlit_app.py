@@ -10,6 +10,8 @@ from uuid import uuid4
 import httpx
 import streamlit as st
 
+from ui import access
+
 
 DEFAULT_COMM_API_URL = "http://docker-comm:8000"
 DEFAULT_SOURCE = "webchat"
@@ -92,7 +94,10 @@ def _review_request(
     params: dict[str, Any] | None = None,
     payload: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    base_url = str(st.session_state.review_api_url).rstrip("/")
+    user = access.require_permission("review")
+    base_url = os.getenv("REVIEW_API_URL", DEFAULT_REVIEW_API_URL).rstrip("/")
+    if payload is not None:
+        payload = {**payload, "reviewed_by": user.username}
     try:
         with httpx.Client(timeout=20.0) as client:
             response = client.request(
@@ -173,7 +178,8 @@ def _build_review_items(values: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def _send_message(*, text: str) -> dict[str, Any]:
-    base_url = str(st.session_state.comm_api_url).rstrip("/")
+    access.require_permission("chat")
+    base_url = os.getenv("COMM_API_URL", DEFAULT_COMM_API_URL).rstrip("/")
     payload = {
         "source": st.session_state.source,
         "conversation_id": st.session_state.conversation_id,
@@ -185,6 +191,7 @@ def _send_message(*, text: str) -> dict[str, Any]:
     try:
         with httpx.Client(timeout=DEFAULT_TIMEOUT_SECONDS) as client:
             while True:
+                access.require_permission("chat")
                 response = client.post(
                     f"{base_url}/test/send",
                     json=payload,
@@ -239,7 +246,8 @@ def _send_message(*, text: str) -> dict[str, Any]:
 
 
 def _check_comm_health() -> dict[str, Any]:
-    base_url = str(st.session_state.comm_api_url).rstrip("/")
+    access.require_permission("chat")
+    base_url = os.getenv("COMM_API_URL", DEFAULT_COMM_API_URL).rstrip("/")
     started_at = time.perf_counter()
     try:
         with httpx.Client(timeout=5.0) as client:
@@ -291,13 +299,8 @@ def _render_sidebar() -> None:
         if st.button("Nova conversa", use_container_width=True):
             _reset_conversation()
 
-        st.text_input("Comm API", key="comm_api_url")
-        st.text_input("Origem", key="source")
         st.number_input("Filial", min_value=1, step=1, key="branch_id")
-
-        conversation_id = st.text_input("Conversa", key="conversation_id_input")
-        if conversation_id.strip():
-            st.session_state.conversation_id = conversation_id.strip()
+        st.caption(f"Conversa: {st.session_state.conversation_id}")
 
         health = _check_comm_health()
         status = "online" if health["ok"] else "offline"
@@ -385,6 +388,7 @@ def _render_chat() -> None:
 
 
 def _render_usage() -> None:
+    access.require_permission("usage")
     records = st.session_state.request_log
     successes = [record for record in records if record["status"] == "ok"]
     failures = len(records) - len(successes)
@@ -745,15 +749,17 @@ def _render_review_form(interaction: dict[str, Any]) -> None:
 
 
 def _render_review() -> None:
+    user = access.require_permission("review")
+    st.session_state.reviewed_by = user.username
     flash = st.session_state.pop("review_flash", None)
     if flash:
         st.success(flash)
 
     top_left, top_middle, top_right = st.columns([2, 2, 1])
     with top_left:
-        st.text_input("API de revisão", key="review_api_url")
+        st.caption("Revisão conectada ao agente configurado pelo administrador.")
     with top_middle:
-        st.text_input("Nome do avaliador", key="reviewed_by")
+        st.write("Avaliador:", user.username)
     with top_right:
         mode_label = st.selectbox("Fila", ["Pendentes", "Concluídas"], key="review_queue_mode")
 
@@ -849,20 +855,33 @@ def main() -> None:
         page_title="Atendimento Autopecas",
         layout="wide",
     )
-    _init_state()
-    _render_sidebar()
-
-    st.title("Atendimento Autopecas")
-    section = st.radio(
-        "Seção", ["Conversa", "Uso", "Revisão de IA"],
-        horizontal=True, key="active_section", label_visibility="collapsed",
-    )
-    if section == "Conversa":
-        _render_chat()
-    elif section == "Uso":
-        _render_usage()
-    else:
-        _render_review()
+    try:
+        user = access.login_screen()
+        access.session_watch()
+        _init_state()
+        access.account_sidebar(user)
+        _render_sidebar()
+        st.title("Atendimento Autopecas")
+        permissions = access.ROLES[user.role]
+        sections = {"Conversa": "chat", "Uso": "usage", "Revisão de IA": "review", "Usuários": "users"}
+        allowed = [label for label, permission in sections.items() if permission in permissions]
+        if st.session_state.get("active_section") not in allowed:
+            st.session_state["active_section"] = allowed[0]
+        section = st.radio("Seção", allowed, horizontal=True, key="active_section", label_visibility="collapsed")
+        access.require_permission(sections[section])
+        if section == "Conversa":
+            _render_chat()
+        elif section == "Uso":
+            _render_usage()
+        elif section == "Revisão de IA":
+            _render_review()
+        else:
+            access.render_users()
+    except PermissionError:
+        access.clear_state()
+        st.rerun()
+    except (OSError, access.sqlite3.Error, ValueError):
+        access.service_error()
 
 
 if __name__ == "__main__":
