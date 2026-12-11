@@ -1,5 +1,14 @@
 # Datasets de avaliacao
 
+## Regressoes Pos-Banca
+
+Casos novos de 11/12/2026 sao sinteticos e executaveis nos testes banca do
+agente e nos testes de idempotencia do gateway. Entradas, expectativas e
+resultados em [Docs/evidencias](../../../../Docs/evidencias/regressoes.json).
+Nao alteram gabaritos comerciais nem datasets historicos de treino. As 29
+familias sem regra explicita formam fila de curadoria, nao uma aprovacao.
+
+
 Os arquivos deste diretorio servem a etapas diferentes do ciclo de validacao do agente. Eles podem ser agrupados por finalidade, mas nao devem ser fundidos em um unico conjunto: formato, criterio de sucesso, origem e consumidor variam.
 
 ## Inventario por finalidade

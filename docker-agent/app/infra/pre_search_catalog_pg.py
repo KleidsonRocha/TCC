@@ -62,6 +62,10 @@ class PostgresPreSearchCatalogProvider:
                     needs_variant,
                 ) = self._load_part_rules(cur)
                 needs_title_identity = self._load_title_identity_rules(cur)
+                cur.execute("""SELECT pt.name_normalized FROM pre_search_part_type pt
+                    LEFT JOIN pre_search_part_rule pr ON pr.part_type_id=pt.id
+                    WHERE pt.is_active=TRUE AND pr.part_type_id IS NULL""")
+                unreviewed_families = {str(row[0]).strip().lower() for row in cur.fetchall()}
                 engine_by_model, engine_options_by_model = self._load_engine_options(cur)
                 variant_aliases_by_model = self._load_variant_aliases(cur)
                 criteria_weights, min_score_to_search = self._load_search_scoring(cur)
@@ -110,6 +114,7 @@ class PostgresPreSearchCatalogProvider:
             needs_engine=needs_engine,
             needs_variant=needs_variant,
             needs_title_identity=needs_title_identity,
+            unreviewed_families=unreviewed_families,
             engine_by_model=engine_by_model,
             engine_options_by_model=engine_options_by_model,
             variant_aliases_by_model=variant_aliases_by_model,
@@ -118,7 +123,9 @@ class PostgresPreSearchCatalogProvider:
             part_code_patterns=part_code_patterns,
             known_group_terms=known_group_terms,
         )
-        return curate_catalog(catalog, concepts, alias_decisions)
+        catalog = curate_catalog(catalog, concepts, alias_decisions)
+        self._logger.info("pre_search_catalog_version", extra={"catalog_version": catalog.fingerprint()})
+        return catalog
 
     @staticmethod
     def _load_family_curation(cur) -> tuple[list[dict], list[dict]]:

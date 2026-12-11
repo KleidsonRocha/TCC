@@ -1,5 +1,17 @@
 # Scripts do projeto
 
+## Ferramentas Pos-Banca
+
+- catalog/validate_catalog_sources.py: validacao offline, checksums, requisitos
+  e familias sem regra explicita; chamada pelo atualizador transacional.
+- eval/summarize_telemetry.py: eventos por catalogo/caminho, mediana e P95
+  quando houver pelo menos 20 amostras.
+- Na raiz, scripts/prepare_final_review.py consolida XMLs, comparacoes,
+  fingerprints, scanner de segredos e manifesto da entrega em Docs/.
+- Docs/REPRODUCAO.ps1, na raiz, guarda comandos e compara os casos com
+  a versao anterior sem trocar a branch.
+
+
 O runtime fica em `app/`. Os scripts sao ferramentas de avaliacao, operacao do catalogo, manutencao do ERP, testes e treinamento; nao fazem parte do caminho de cada requisicao.
 
 ## Avaliacao (`eval/`)

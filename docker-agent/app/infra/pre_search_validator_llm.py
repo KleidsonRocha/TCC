@@ -223,6 +223,9 @@ class LLMPreSearchValidator(PreSearchValidatorPort):
         catalog: PreSearchCatalog,
     ) -> None:
         self._logger = logger
+        self.catalog_version = catalog.fingerprint()
+        self._unreviewed_families = set(catalog.unreviewed_families)
+        self._request_metrics: ContextVar[dict] = ContextVar("validator_metrics", default={})
         self._base_url = settings.llm_base_url.rstrip("/")
         self._model = settings.llm_model
         self._timeout = max(settings.llm_timeout_ms, 1000) / 1000
@@ -289,6 +292,10 @@ class LLMPreSearchValidator(PreSearchValidatorPort):
         # A fresh mutable container belongs to one async request. Worker calls
         # share this container through copy_context, never a cross-user cache.
         self._follow_up_proofs.set({})
+        self._request_metrics.set({"llm_residual": 0})
+
+    def request_metrics(self) -> dict:
+        return dict(self._request_metrics.get())
 
     def prepare_follow_up(self, message_text: str, *, conversation_state: ConversationState) -> None:
         self._normalize_pending_follow_up_current_criteria(
@@ -404,6 +411,9 @@ class LLMPreSearchValidator(PreSearchValidatorPort):
         )
         values["part_code"] = part_code if explicit_part_code else None
         item_criteria = SearchCriteria.model_validate(values)
+        unreviewed = self._unreviewed_family_handoff(item_criteria)
+        if unreviewed is not None:
+            return unreviewed
 
         missing_fields = self._resolve_missing_fields(
             criteria=item_criteria,
@@ -1493,6 +1503,13 @@ class LLMPreSearchValidator(PreSearchValidatorPort):
         )
         return state_part_query == part_query
 
+    def _unreviewed_family_handoff(self, criteria: SearchCriteria) -> PreSearchValidation | None:
+        if criteria.part_query not in self._unreviewed_families or criteria.part_code:
+            return None
+        return PreSearchValidation(decision='handoff', criteria=criteria, confidence=.99,
+            missing_fields=[], next_question=NextQuestion(key='handoff',
+                prompt='Esta familia ainda precisa de validacao das regras de aplicacao. Vou encaminhar para atendimento humano.'))
+
     def _request_safety_confirmation(
         self,
         *,
@@ -1523,6 +1540,13 @@ class LLMPreSearchValidator(PreSearchValidatorPort):
                 missing_fields=['part_query'], confidence=0.99,
                 next_question=NextQuestion(key='part_query',
                     prompt=f'Qual o componente e a funcao de "{ambiguous}"? Esse nome identifica pecas diferentes.'))
+
+        governed = criteria
+        if not governed.part_query and conversation_state is not None:
+            governed = conversation_state.criteria
+        unreviewed = self._unreviewed_family_handoff(governed)
+        if unreviewed is not None:
+            return unreviewed
 
         if conversation_state and conversation_state.last_decision == "ask" and conversation_state.pending_slot in {"engine", "variant"}:
             raw = self._dictionary_extractor.extract(message_text, last_messages=[])
@@ -1596,8 +1620,8 @@ class LLMPreSearchValidator(PreSearchValidatorPort):
             "llm_parse_error": None,
             "llm_fallback_used": None,
             "llm_decision_raw": None,
-            "pre_search_path": "deterministic_ask",
-            "deterministic_reason": result.missing_fields[0],
+            "pre_search_path": "deterministic_handoff" if result.decision == "handoff" else "deterministic_ask",
+            "deterministic_reason": result.missing_fields[0] if result.missing_fields else "catalog_rule_unreviewed",
             "missing_fields": list(result.missing_fields),
             "next_question_key": (
                 result.next_question.key if result.next_question is not None else None
@@ -1688,6 +1712,8 @@ class LLMPreSearchValidator(PreSearchValidatorPort):
         )
 
         llm_started_at = time.perf_counter()
+        metrics = self._request_metrics.get()
+        metrics["llm_residual"] = metrics.get("llm_residual", 0) + 1
         try:
             raw_body, endpoint_used = self._post_chat_or_generate(
                 payload=payload,
@@ -2132,6 +2158,9 @@ class LLMPreSearchValidator(PreSearchValidatorPort):
             merged_criteria['variant'] = None
 
         criteria_model = SearchCriteria.model_validate(merged_criteria)
+        unreviewed = self._unreviewed_family_handoff(criteria_model)
+        if unreviewed is not None:
+            return unreviewed
         deterministic_items = self._dictionary_extractor.extract_items(message_text)
         if len(deterministic_items) > 1:
             # The LLM may still be useful for conversational wording, but it

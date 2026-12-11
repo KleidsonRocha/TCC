@@ -1,0 +1,3232 @@
+{
+  "source": "db/init/pre_search_init.sql + db/init/csv",
+  "source_version": "3602920a31b97898f0f3cc183ac48323cc0fe3634aa87f4e0123aa2da566107b",
+  "files": {
+    "pre_search_init.sql": "e7c675e672c35f8098c92e9849dd195b9f4c02c48a6be217267adcbb32995d00",
+    "csv\\engine_option.csv": "163820d985dd02d1ee08231ed6587de096aee7382674ce12ffba6a07b4a4617e",
+    "csv\\grupo.csv": "b4ab26fb222b6a08a847307bd5c443841f89055234e98c9a2a5f02a8ddc219bf",
+    "csv\\pre_search_alias_decision.csv": "029055e4a82676bc51cfc11e289e39a4a31d86d166f0f11e389b85e0ab274cbe",
+    "csv\\pre_search_family_concept.csv": "d0481b980c506c3596540170ded3c3319af3346d1fbd548f9c9c4f23b0a2e38a",
+    "csv\\pre_search_family_scope.csv": "3b86f76f7224f4a582d19c861ef245f010e5c2e7d74861af860db7e3a35eb490",
+    "csv\\pre_search_part_alias.csv": "6793438fca015d44cebcdc0b65330eecb56e066e50c31e6cfd103c132299f7a9",
+    "csv\\pre_search_part_rule.csv": "f6a90992a50970cca00a2499a2b8cfe3b6ab43bf4f91151f9d3847f9a376b79a",
+    "csv\\pre_search_variant_alias.csv": "4c30d7548159c932f0263163e9fe9b9ef496394854e47d277aaceae3ea68bb2a",
+    "csv\\subgrupo.csv": "6a31d5e3809b0b483080fe6c8eef4ac9307b9e86d521c5c1a9c4a5552eef1d00",
+    "csv\\vehicle_brand.csv": "48921bee52234df14e9a0d04fde2d0433e21ff32ba09da6de511e1e55872ac33",
+    "csv\\vehicle_model.csv": "614e50aaea1f29461777b13495085401eda30f7ea2ba404787e0c4ab762be3bc",
+    "csv\\vehicle_model_brand.csv": "ecd6af6f6d54d20f8abee2ccd4b9f8466bd09d775625c3c4aba439102727c71f"
+  },
+  "rules": [
+    {
+      "group": "1",
+      "subgroup": "2",
+      "name": "BALIZA",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "3",
+      "name": "BATENTES",
+      "required": [
+        "position"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "5",
+      "name": "BORRACHAS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "6",
+      "name": "CAIXA DE BATERIA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "7",
+      "name": "CANALETA DE PORTA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "8",
+      "name": "CHAVES DE RODA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "10",
+      "name": "DIVERSOS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "1",
+      "subgroup": "12",
+      "name": "ESCAPAMENTOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "13",
+      "name": "ESPELHOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "14",
+      "name": "FECHADURAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "16",
+      "name": "MANIVELAS DE VIDRO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "17",
+      "name": "MAQUINAS DE VIDRO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "18",
+      "name": "PALHETAS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "19",
+      "name": "PEDAIS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "20",
+      "name": "PINO DE PORTA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "1",
+      "subgroup": "22",
+      "name": "TAMPA DE TANQUE",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "25",
+      "name": "FITAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "26",
+      "name": "GRAXEIRAS",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "2",
+      "subgroup": "2",
+      "name": "AMORTECEDOR DE CABINE/BANCO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "2",
+      "subgroup": "6",
+      "name": "DIVERSOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "1",
+      "name": "ADITIVOS",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "2",
+      "name": "ANTI-CHAMA",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "3",
+      "name": "BALANCIM DO COMANDO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "5",
+      "name": "BOMBA ALIMENTADOR DIESEL",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "6",
+      "name": "BOMBA DE AGUA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "8",
+      "name": "BOMBA MANUAL",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "10",
+      "name": "CAPAS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "3",
+      "subgroup": "12",
+      "name": "CARTER",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "13",
+      "name": "CORRENTE TENSOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "14",
+      "name": "EIXO DO COMANDO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "15",
+      "name": "EMBREAGEM VISCOSA",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "16",
+      "name": "ENGRENAGENS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "17",
+      "name": "KIT TENSOR DO COMANDO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "18",
+      "name": "MANGUEIRAS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "19",
+      "name": "VENTILADOR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "20",
+      "name": "POLIA BOMBA DE AGUA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "3",
+      "subgroup": "22",
+      "name": "POLIA DO VIRABREQUIM",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "24",
+      "name": "RADIADOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "25",
+      "name": "REPARO BOMBA DE AGUA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "27",
+      "name": "SELO DO MOTOR",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "4",
+      "subgroup": "1",
+      "name": "BUCHAS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "4",
+      "subgroup": "2",
+      "name": "COXINS",
+      "required": [
+        "position"
+      ],
+      "generic": false
+    },
+    {
+      "group": "4",
+      "subgroup": "3",
+      "name": "SANFONAS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "4",
+      "subgroup": "4",
+      "name": "DIVERSOS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "1",
+      "name": "CABO DE AFOGADOR",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "2",
+      "name": "CABO DE EMBREAGEM",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "3",
+      "name": "CABO DE FREIO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "5",
+      "name": "CABO DO ACELERADOR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "6",
+      "name": "CABO ESTRANGULADOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "8",
+      "name": "CABO CAPO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "9",
+      "name": "DIVERSOS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "1",
+      "name": "ANEL TRAVA ROLAMENTO DIFERENCIAL",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "2",
+      "name": "ARRUELAS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "5",
+      "name": "CARDAN COMPLETO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "7",
+      "name": "CRUZETAS CARDAN",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "8",
+      "name": "EIXO REDUZIDA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "10",
+      "name": "FLANGES E TERMINAIS CARDAN",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "6",
+      "subgroup": "11",
+      "name": "GARFOS CARDAN",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "12",
+      "name": "JUNTAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "13",
+      "name": "REPAROS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "14",
+      "name": "LUVAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "16",
+      "name": "PONTEIRAS CARDAN",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "17",
+      "name": "PORCAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "18",
+      "name": "RETENTORES",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "19",
+      "name": "ROLAMENTOS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "20",
+      "name": "SEMIEIXO DIFERENCIAL",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "6",
+      "subgroup": "21",
+      "name": "DIVERSOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "7",
+      "subgroup": "1",
+      "name": "CORREIA AUTOMOTIVA",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "7",
+      "subgroup": "2",
+      "name": "CORREIA DE ALTERNADOR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "7",
+      "subgroup": "3",
+      "name": "CORREIA DE AR CONDICIONADO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "7",
+      "subgroup": "4",
+      "name": "CORREIA DE COMANDO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "7",
+      "subgroup": "6",
+      "name": "CORREIA E KIT COMANDO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "7",
+      "subgroup": "7",
+      "name": "CORREIA INDUSTRIAL",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "7",
+      "subgroup": "8",
+      "name": "DIVERSOS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "22",
+      "subgroup": "1",
+      "name": "FERRO FUNDIDO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "4",
+      "name": "PIVOS / BUCHAS MANGA EIXO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "7",
+      "name": "SETOR / SEM FIM",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "8",
+      "name": "EMBUCHAMENTOS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "10",
+      "name": "REPAROS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "8",
+      "subgroup": "14",
+      "name": "SANFONA MECANISMO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "15",
+      "name": "DIVERSOS",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "4",
+      "name": "BOIA DE TANQUE",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "22",
+      "subgroup": "2",
+      "name": "PAPEL",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "9",
+      "name": "CONEXÕES",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "21",
+      "subgroup": "6",
+      "name": "VELA AQUECEDORA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "7",
+      "name": "CABOS DE BATERIAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "10",
+      "name": "CONDENSADOR DO DISTRIBUIDOR",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "9",
+      "subgroup": "11",
+      "name": "DISTRIBUIDOR COMPLETO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "13",
+      "name": "FLANGE DA BOMBA DO TANQUE",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "15",
+      "name": "INDUZIDOS",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "16",
+      "name": "INTERRUPTORES",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "17",
+      "name": "LAMPADAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "18",
+      "name": "MODULOS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "20",
+      "name": "PLATINADO DO DISTRIBUIDOR",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "9",
+      "subgroup": "21",
+      "name": "REGULADOR DE VOLTAGEM",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "22",
+      "name": "ROTOR DO DISTRIBUIDOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "23",
+      "name": "SENSORES",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "24",
+      "name": "TAMPA DO DISTRIBUIDOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "25",
+      "name": "TERMINAIS DE BATERIA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "15",
+      "subgroup": "7",
+      "name": "MANGUEIRA TURBINA/INTERCOOLER",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "27",
+      "name": "DIVERSOS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "2",
+      "name": "ANEL SINCRONIZADOR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "3",
+      "name": "ATUADOR DE EMBREAGEM",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "4",
+      "name": "EIXO PILOTO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "6",
+      "name": "CUBO DE EMBREAGEM",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "7",
+      "name": "DISCO DE EMBREAGEM",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "9",
+      "name": "FLEXIVEIS DE EMBREAGEM",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "10",
+      "name": "GARFO DA TULIPA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "10",
+      "subgroup": "12",
+      "name": "GARFO DE EMBREAGEM",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "13",
+      "name": "KIT DE EMBREAGEM",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "14",
+      "name": "REPAROS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "17",
+      "name": "DIVERSOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "19",
+      "name": "TAMPAS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "20",
+      "name": "TRAMBULADOR",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "10",
+      "subgroup": "21",
+      "name": "TRIZETAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "11",
+      "subgroup": "1",
+      "name": "FILTRO DE AR CONDICIONADO",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "11",
+      "subgroup": "2",
+      "name": "FILTRO DE AR DO MOTOR",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "11",
+      "subgroup": "3",
+      "name": "FILTRO DE CABINE",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "11",
+      "subgroup": "6",
+      "name": "DIVERSOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "1",
+      "name": "ALAVANCA DE FREIO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "3",
+      "name": "CANOS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "5",
+      "name": "DIAFRAGMA FREIO A AR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "4",
+      "name": "CILINDRO RODA",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "5",
+      "name": "CILINDRO EMBREAGEM MESTRE/AUXILIAR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "18",
+      "name": "ROLAMENTOS DE EMBREAGEM E CÂMBIO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "6",
+      "name": "DISCOS DE FREIO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "2",
+      "subgroup": "5",
+      "name": "BATENTES SUSPENSÃO",
+      "required": [
+        "position"
+      ],
+      "generic": false
+    },
+    {
+      "group": "4",
+      "subgroup": "5",
+      "name": "SUPORTE MOTOR E CAMBIO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "9",
+      "name": "INTERRUPTORES DE FREIO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "10",
+      "name": "LONAS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "12",
+      "subgroup": "11",
+      "name": "PASTILHAS DE FREIO",
+      "required": [
+        "position"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "13",
+      "name": "PINOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "14",
+      "name": "REBITES PARA LONAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "15",
+      "name": "REGULADOR DE FREIO",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "16",
+      "name": "REPAROS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "19",
+      "name": "DIVERSOS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "20",
+      "name": "SAPATAS DE FREIO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "12",
+      "subgroup": "21",
+      "name": "SERVO FREIO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "22",
+      "name": "SPRING BRAKE",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "23",
+      "name": "TAMBORES DE FREIO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "4",
+      "name": "KITS REPAROS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "5",
+      "name": "PONTA DE EIXO TRASEIRO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "8",
+      "name": "DIVERSOS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "15",
+      "subgroup": "1",
+      "name": "MANGUEIRAS DE AGUA RADIADOR",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "15",
+      "subgroup": "3",
+      "name": "MANGUEIRAS DE FILTRO DE AR",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "15",
+      "subgroup": "5",
+      "name": "DIVERSOS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "15",
+      "subgroup": "6",
+      "name": "MANGUEIRAS PARA DIESEL E FREIO A AR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "1",
+      "name": "AGULHAS CARBURADOR",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "3",
+      "name": "BICO INJETOR",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "4",
+      "name": "BOIAS CARBURADOR",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "5",
+      "name": "BOMBAS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "6",
+      "name": "CAPSULAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "7",
+      "name": "CARBURADOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "8",
+      "name": "CONECTORES",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "9",
+      "name": "DIAFRAGMAS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "10",
+      "name": "GLICEUR",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "16",
+      "subgroup": "11",
+      "name": "REPAROS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "12",
+      "name": "MOTOR DE PASSO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "17",
+      "name": "SENSORES",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "18",
+      "name": "SONDA LAMBDA",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "19",
+      "name": "TUBO INJETOR DO CARBURADOR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "20",
+      "name": "DIVERSOS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "16",
+      "subgroup": "21",
+      "name": "CORPO DE BORBOLETA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "17",
+      "subgroup": "1",
+      "name": "ADITIVOS",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "17",
+      "subgroup": "2",
+      "name": "LUBRIFICANTES",
+      "required": [
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "17",
+      "subgroup": "3",
+      "name": "VEDANTES",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "17",
+      "subgroup": "4",
+      "name": "LIMPEZA",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "17",
+      "subgroup": "6",
+      "name": "DIVERSOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "17",
+      "subgroup": "7",
+      "name": "ABRASIVOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "17",
+      "subgroup": "8",
+      "name": "FLUIDO DE FREIO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "18",
+      "subgroup": "1",
+      "name": "RETENTOR DE CAMBIO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "18",
+      "subgroup": "3",
+      "name": "RETENTOR DE MOTOR",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "18",
+      "subgroup": "4",
+      "name": "RETENTOR DE RODA",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "18",
+      "subgroup": "6",
+      "name": "DIVERSOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "1",
+      "name": "DIVERSOS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "2",
+      "name": "CUBOS DE RODA",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "5",
+      "name": "ROLAMENTO ALTERNADOR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "6",
+      "name": "ROLAMENTO AR CONDICIONADO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "7",
+      "name": "ROLAMENTO CAMBIO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "8",
+      "name": "ROLAMENTO CARDAM",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "1",
+      "name": "ALAVANCA DE CÂMBIO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "8",
+      "name": "ENGRENAGENS CÂMBIO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "9",
+      "name": "ROLAMENTO DE RODA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "11",
+      "name": "ROLAMENTO DIFERENCIAL",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "13",
+      "name": "ROLAMENTO DIVERSOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "14",
+      "name": "ROLAMENTO EMBREAGEM",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "15",
+      "name": "ROLAMENTO INDUSTRIAL",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "16",
+      "name": "TENSORES E POLIAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "17",
+      "name": "ROLAMENTO SEMI EIXO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "18",
+      "name": "ROLAMENTO BOMBA DAGUA",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "1",
+      "name": "ALGEMAS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "2",
+      "name": "BANDEJAS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "3",
+      "name": "BARRAS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "4",
+      "name": "BIELETAS",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "6",
+      "name": "BUCHAS DE MOLA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "7",
+      "name": "ESTABILIZADOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "8",
+      "name": "FEIXES DE MOLA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "9",
+      "name": "MOLAS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "10",
+      "name": "PINOS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "20",
+      "subgroup": "12",
+      "name": "REPAROS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "16",
+      "name": "JUMELO DO FEIXE DE MOLA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "17",
+      "name": "DIVERSOS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "21",
+      "subgroup": "1",
+      "name": "CABOS DE VELAS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "21",
+      "subgroup": "5",
+      "name": "DIVERSOS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "18",
+      "name": "REVESTIMENTOS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "18",
+      "name": "BATENTES",
+      "required": [
+        "position"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "16",
+      "name": "BOMBA HIDRAULICA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "17",
+      "subgroup": "9",
+      "name": "CONDICIONADOR DE METAIS",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "3",
+      "name": "PARAFUSOS PORCAS E ARRUELAS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "23",
+      "subgroup": "1",
+      "name": "JOGO DE CHAVES",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "4",
+      "name": "BOMBA DE TRANSFERÊNCIA",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "11",
+      "name": "DOBRADIÇAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "15",
+      "name": "MAÇANETAS",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "21",
+      "name": "RESERVATÓRIO AGUA LIMPADOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "23",
+      "name": "TANQUE DE COMBUSTÍVEL",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "24",
+      "name": "SEGURANÇA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "2",
+      "subgroup": "3",
+      "name": "AMORTECEDOR DE DIREÇÃO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "2",
+      "subgroup": "4",
+      "name": "AMORTECEDOR MOLA À GÁS/TAMPA/CAPO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "4",
+      "name": "BOCAL DO OLÉO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "7",
+      "name": "BOMBA DE ÓLEO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "9",
+      "name": "BUJÃO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "11",
+      "name": "CARCAÇAS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "21",
+      "name": "POLIA DIREÇÃO HIDRÁULICA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "23",
+      "name": "PROTEÇÃO PARA MOTOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "3",
+      "subgroup": "26",
+      "name": "RESERVATÓRIO DE AGUA",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "4",
+      "name": "CABO DE VELOCÍMETRO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "7",
+      "name": "CABO TACÓGRAFO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "6",
+      "name": "COROA E PINHÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "9",
+      "name": "ENGRENAGENS CAIXA SATÉLITE",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "15",
+      "name": "PARAFUSO CAIXA SATÉLITE",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "7",
+      "subgroup": "5",
+      "name": "CORREIA DE DIREÇÃO HIDRAULICA",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "1",
+      "name": "ARTICULAÇÃO AXIAL",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "3",
+      "name": "BRAÇO AUXILIAR / PITMAN",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "5",
+      "name": "COLUNA DE DIREÇÃO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "6",
+      "name": "ROLAMENTO DA COLUNA DE DIREÇÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "9",
+      "name": "JUNTA ELÁSTICA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "11",
+      "name": "MECANISMOS DE DIREÇÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "12",
+      "name": "PINHÃO E CREMALHEIRA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "13",
+      "name": "PINO CENTRAL DIREÇÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "1",
+      "name": "BOBINA DE IGNIÇÃO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "2",
+      "name": "BOBINA DISTRIBUIÇÃO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "6",
+      "name": "BOTÃO DE PARTIDA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "8",
+      "name": "CHAVE MAGNÉTICA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "9",
+      "name": "CILINDRO DE IGNIÇÃO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "12",
+      "name": "EMBREAGEM DE DISTRIBUIÇÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "14",
+      "name": "FUSÍVEIS",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "19",
+      "name": "PINHÃO IMPULSOR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "11",
+      "name": "GARFO DE CÂMBIO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "11",
+      "subgroup": "4",
+      "name": "FILTRO DE COMBUSTÍVEL",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "11",
+      "subgroup": "5",
+      "name": "FILTRO DE ÓLEO",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "2",
+      "name": "CONEXÕES DE FREIO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "7",
+      "name": "FLEXÍVEIS DE FREIO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "12",
+      "name": "PINÇA DE FREIO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "17",
+      "name": "RESERVATÓRIO LIQUIDO DE FREIO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "24",
+      "name": "VÁLVULA EQUALIZADORA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "1",
+      "name": "JUNTA HOMOCINÉTICA RODA",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "2",
+      "name": "JUNTA HOMOCINÉTICA DESLIZANTE CAMBIO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "3",
+      "name": "JUNTA HOMOCINÉTICA EIXO COMPLETO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "6",
+      "name": "CARCAÇA MANGA DE EIXO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "7",
+      "name": "PORCA HOMOCINÉTICA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "15",
+      "subgroup": "2",
+      "name": "MANGUEIRAS DE COMBUSTÍVEL",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "15",
+      "subgroup": "4",
+      "name": "MANGUEIRAS DE ÓLEO / ANTICHAMA",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "2",
+      "name": "ANEL DE VEDAÇÃO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "13",
+      "name": "PISTÃO INJETOR DO CARBURADOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "14",
+      "name": "PLUG ELETRÔNICO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "15",
+      "name": "PRÉ FILTRO INJEÇÃO",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "16",
+      "subgroup": "16",
+      "name": "REGULADOR DE PRESSÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "17",
+      "subgroup": "5",
+      "name": "FIXAÇÃO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "18",
+      "subgroup": "5",
+      "name": "RETENTOR LINHA AGRÍCOLA",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "4",
+      "name": "ROLAMENTO AGRÍCOLA",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "19",
+      "subgroup": "10",
+      "name": "ROLAMENTO DE SUSPENSÃO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "19",
+      "subgroup": "12",
+      "name": "ROLAMENTO DIREÇÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "5",
+      "name": "BRAÇOS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "11",
+      "name": "PIVO DE SUSPENSÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "13",
+      "name": "SUPORTE DE SUSPENSÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "14",
+      "name": "TAMPA DO FACÃO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "20",
+      "subgroup": "15",
+      "name": "TENSOR DA SUSPENSÃO",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "21",
+      "subgroup": "2",
+      "name": "VELAS DE IGNIÇÃO AGRÍCOLA",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "21",
+      "subgroup": "3",
+      "name": "VELAS DE IGNIÇÃO AUTOMOTIVAS",
+      "required": [],
+      "generic": false
+    },
+    {
+      "group": "8",
+      "subgroup": "2",
+      "name": "BARRAS E TERMINAIS DE DIREÇÃO",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "1",
+      "name": "ABRAÇADEIRAS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "6",
+      "subgroup": "4",
+      "name": "CAIXAS SATÉLITE",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "25",
+      "name": "REPARO CILINDRO MESTRE",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "26",
+      "name": "REPARO CILINDRO RODA",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "22",
+      "name": "REPARO CILINDRO MESTRE/AUXILIAR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "3",
+      "name": "BOBINA DO DISTRIBUIDOR",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "11",
+      "subgroup": "7",
+      "name": "FILTRO DE CÂMBIO",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "1",
+      "subgroup": "27",
+      "name": "GRAMPO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "5",
+      "name": "BOMBA DE AGUA LIMPADOR DE PARA-BRISA",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "8",
+      "name": "HASTES",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "15",
+      "name": "PINO",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "18",
+      "subgroup": "2",
+      "name": "RETENTOR DE DIFERENCIAL",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "14",
+      "subgroup": "1",
+      "name": "JUNTA DE CAMBIO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "14",
+      "subgroup": "2",
+      "name": "JUNTA DE CARBURADOR",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "14",
+      "subgroup": "3",
+      "name": "JUNTA DE DIFERENCIAL",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "14",
+      "subgroup": "4",
+      "name": "JUNTA DE MOTOR",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "14",
+      "subgroup": "5",
+      "name": "DIVERSOS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "21",
+      "subgroup": "4",
+      "name": "VELAS DE IGNIÇÃO PARA MOTOS",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "16",
+      "name": "PLATÔ EMBREAGEM",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "9",
+      "subgroup": "26",
+      "name": "TRAVAS",
+      "required": [
+        "side",
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "12",
+      "subgroup": "27",
+      "name": "CILINDRO MESTRE FREIO",
+      "required": [
+        "side"
+      ],
+      "generic": false
+    },
+    {
+      "group": "10",
+      "subgroup": "23",
+      "name": "VOLANTE MOTOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "23",
+      "subgroup": "2",
+      "name": "LEITORES FALHAS",
+      "required": [
+        "axle"
+      ],
+      "generic": false
+    },
+    {
+      "group": "2",
+      "subgroup": "1",
+      "name": "AMORTECEDORES SUSPENSÃO",
+      "required": [
+        "position"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "9",
+      "name": "SEMI EIXO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": false
+    },
+    {
+      "group": "13",
+      "subgroup": "10",
+      "name": "TULIPA",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "13",
+      "subgroup": "11",
+      "name": "TRIZETA",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    },
+    {
+      "group": "5",
+      "subgroup": "10",
+      "name": "CABO DE CÂMBIO",
+      "required": [
+        "engine",
+        "variant"
+      ],
+      "generic": true
+    },
+    {
+      "group": "4",
+      "subgroup": "6",
+      "name": "COXIM AMORTECEDOR",
+      "required": [
+        "engine"
+      ],
+      "generic": false
+    }
+  ],
+  "curated_overrides": [
+    {
+      "family_key": "trizetas",
+      "source_families": "trizeta",
+      "aliases": "trizeta|trizetas",
+      "title_pattern": "\\mtrizetas?\\M",
+      "generic_ambiguous_parts": "false",
+      "needs_side": "",
+      "needs_position": "",
+      "needs_axle": "",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "eletroventilador",
+      "source_families": "",
+      "aliases": "eletro ventilador|eletroventilador",
+      "title_pattern": "\\meletro\\s*ventilador(?:es)?\\M",
+      "generic_ambiguous_parts": "",
+      "needs_side": "",
+      "needs_position": "",
+      "needs_axle": "",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "junta de diferencial",
+      "source_families": "",
+      "aliases": "junta diferencial|juntas diferencial",
+      "title_pattern": "\\mjuntas?\\M.*\\mdiferencial\\M",
+      "generic_ambiguous_parts": "",
+      "needs_side": "",
+      "needs_position": "",
+      "needs_axle": "",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "retentor de diferencial",
+      "source_families": "",
+      "aliases": "retentor diferencial|retentores diferencial",
+      "title_pattern": "\\mretentor(?:es)?\\M.*\\mdiferencial\\M",
+      "generic_ambiguous_parts": "",
+      "needs_side": "",
+      "needs_position": "",
+      "needs_axle": "",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "rolamento diferencial",
+      "source_families": "",
+      "aliases": "rolamento diferencial|rolamentos diferencial",
+      "title_pattern": "\\mrolamentos?\\M.*\\mdiferencial\\M",
+      "generic_ambiguous_parts": "",
+      "needs_side": "",
+      "needs_position": "",
+      "needs_axle": "",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "reparo cilindro mestre",
+      "source_families": "",
+      "aliases": "reparo cilindro mestre",
+      "title_pattern": "^reparos?\\s+.*cilindro.*\\mmestre\\M",
+      "generic_ambiguous_parts": "",
+      "needs_side": "",
+      "needs_position": "",
+      "needs_axle": "",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "kit amortecedor",
+      "source_families": "",
+      "aliases": "kit amortecedor|kit amortecedores|kit de amortecedor",
+      "title_pattern": "^kit\\s+(?:(?:de|do)\\s+)?amortecedor(?:es)?\\M",
+      "generic_ambiguous_parts": "false",
+      "needs_side": "false",
+      "needs_position": "true",
+      "needs_axle": "false",
+      "needs_engine": "true",
+      "needs_variant": "false"
+    },
+    {
+      "family_key": "kit dobradica",
+      "source_families": "",
+      "aliases": "kit dobradica|kit de dobradica|kit dobradicas",
+      "title_pattern": "^kit\\s+(?:(?:de|do)\\s+)?dobradicas?\\M",
+      "generic_ambiguous_parts": "false",
+      "needs_side": "true",
+      "needs_position": "false",
+      "needs_axle": "false",
+      "needs_engine": "false",
+      "needs_variant": "false"
+    },
+    {
+      "family_key": "tapa po cilindro de roda",
+      "source_families": "",
+      "aliases": "tapa po cilindro roda|tapa-po cilindro roda",
+      "title_pattern": "^tapa[- ]?po\\s+cilindro\\s+(?:de\\s+)?roda\\M",
+      "generic_ambiguous_parts": "false",
+      "needs_side": "false",
+      "needs_position": "false",
+      "needs_axle": "false",
+      "needs_engine": "true",
+      "needs_variant": "false"
+    },
+    {
+      "family_key": "arruelas",
+      "source_families": "",
+      "aliases": "",
+      "title_pattern": "",
+      "generic_ambiguous_parts": "",
+      "needs_side": "false",
+      "needs_position": "",
+      "needs_axle": "false",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "correia de comando",
+      "source_families": "",
+      "aliases": "",
+      "title_pattern": "",
+      "generic_ambiguous_parts": "",
+      "needs_side": "false",
+      "needs_position": "",
+      "needs_axle": "false",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "cabos de velas",
+      "source_families": "",
+      "aliases": "",
+      "title_pattern": "",
+      "generic_ambiguous_parts": "",
+      "needs_side": "false",
+      "needs_position": "",
+      "needs_axle": "false",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "velas de ignicao para motos",
+      "source_families": "",
+      "aliases": "",
+      "title_pattern": "",
+      "generic_ambiguous_parts": "",
+      "needs_side": "false",
+      "needs_position": "",
+      "needs_axle": "false",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "bucha carroceria",
+      "source_families": "bucha",
+      "aliases": "bucha carroceria|buchas carroceria",
+      "title_pattern": "\\mbuchas?\\M",
+      "generic_ambiguous_parts": "false",
+      "needs_side": "",
+      "needs_position": "",
+      "needs_axle": "",
+      "needs_engine": "",
+      "needs_variant": ""
+    },
+    {
+      "family_key": "batente carroceria",
+      "source_families": "",
+      "aliases": "batente carroceria|batentes carroceria",
+      "title_pattern": "\\mbatentes?\\M",
+      "generic_ambiguous_parts": "false",
+      "needs_side": "false",
+      "needs_position": "false",
+      "needs_axle": "false",
+      "needs_engine": "false",
+      "needs_variant": "false"
+    },
+    {
+      "family_key": "pino de eixo",
+      "source_families": "",
+      "aliases": "pino eixo|pinos eixo|pino suspensao|pinos suspensao",
+      "title_pattern": "\\mpinos?\\M",
+      "generic_ambiguous_parts": "false",
+      "needs_side": "true",
+      "needs_position": "false",
+      "needs_axle": "true",
+      "needs_engine": "false",
+      "needs_variant": "false"
+    },
+    {
+      "family_key": "pino de combustivel",
+      "source_families": "",
+      "aliases": "pino combustivel|pinos combustivel|pino injecao|pinos injecao",
+      "title_pattern": "\\mpinos?\\M",
+      "generic_ambiguous_parts": "false",
+      "needs_side": "false",
+      "needs_position": "false",
+      "needs_axle": "false",
+      "needs_engine": "true",
+      "needs_variant": "false"
+    },
+    {
+      "family_key": "pino de freio",
+      "source_families": "",
+      "aliases": "pino freio|pinos freio|pino freios|pinos freios",
+      "title_pattern": "\\mpinos?\\M",
+      "generic_ambiguous_parts": "false",
+      "needs_side": "true",
+      "needs_position": "false",
+      "needs_axle": "false",
+      "needs_engine": "false",
+      "needs_variant": "false"
+    },
+    {
+      "family_key": "caixa de bateria",
+      "source_families": "",
+      "aliases": "caixa de bateria|caixa bateria",
+      "title_pattern": "^caixas?\\s+(?:(?:de|da)\\s+)?bateria\\M",
+      "generic_ambiguous_parts": "",
+      "needs_side": "",
+      "needs_position": "",
+      "needs_axle": "",
+      "needs_engine": "",
+      "needs_variant": ""
+    }
+  ],
+  "ambiguous_aliases": [
+    "tampa",
+    "antichama",
+    "batente",
+    "batentes",
+    "bucha",
+    "buchas",
+    "auxiliar",
+    "pino",
+    "pinos",
+    "batentes acessorio",
+    "btentes",
+    "bucha acessorio",
+    "buchas acessorio",
+    "pino autopeca",
+    "pinos autopeca",
+    "burrinho",
+    "burrinhos",
+    "cebolao",
+    "ceboloes"
+  ],
+  "alias_count": 2422,
+  "decision_count": 49,
+  "families_without_explicit_rules": [
+    {
+      "group": "1",
+      "subgroup": "28",
+      "name": "BUCHA"
+    },
+    {
+      "group": "1",
+      "subgroup": "29",
+      "name": "PARAFUSO E PORCA"
+    },
+    {
+      "group": "12",
+      "subgroup": "28",
+      "name": "ATUADOR FREIO"
+    },
+    {
+      "group": "3",
+      "subgroup": "28",
+      "name": "SEPARADOR DE VAPOR"
+    },
+    {
+      "group": "3",
+      "subgroup": "29",
+      "name": "TAMPA DE VÁLVULA"
+    },
+    {
+      "group": "3",
+      "subgroup": "30",
+      "name": "TAMPA DO ÓLEO"
+    },
+    {
+      "group": "3",
+      "subgroup": "31",
+      "name": "TAMPA RADIADOR"
+    },
+    {
+      "group": "3",
+      "subgroup": "32",
+      "name": "TAMPA RESERVATÓRIO DE AGUA"
+    },
+    {
+      "group": "3",
+      "subgroup": "33",
+      "name": "TRAVESSA DO MOTOR"
+    },
+    {
+      "group": "3",
+      "subgroup": "34",
+      "name": "COLETOR DE ADMISSÃO"
+    },
+    {
+      "group": "3",
+      "subgroup": "35",
+      "name": "TUBO BOMBA DE AGUA"
+    },
+    {
+      "group": "3",
+      "subgroup": "36",
+      "name": "TUBO DE AGUA DE MOTOR"
+    },
+    {
+      "group": "3",
+      "subgroup": "37",
+      "name": "TUCHO DE VELAS"
+    },
+    {
+      "group": "3",
+      "subgroup": "38",
+      "name": "TUCHOS DE MOTOR"
+    },
+    {
+      "group": "3",
+      "subgroup": "39",
+      "name": "VÁLVULA DE ÓLEO"
+    },
+    {
+      "group": "3",
+      "subgroup": "40",
+      "name": "VÁLVULA DO AR QUENTE"
+    },
+    {
+      "group": "3",
+      "subgroup": "41",
+      "name": "VÁLVULA TERMOSTÁTICA"
+    },
+    {
+      "group": "3",
+      "subgroup": "42",
+      "name": "CABEÇOTE"
+    },
+    {
+      "group": "3",
+      "subgroup": "43",
+      "name": "DIVERSOS"
+    },
+    {
+      "group": "3",
+      "subgroup": "44",
+      "name": "SUPORTE DE MOTOR"
+    },
+    {
+      "group": "3",
+      "subgroup": "45",
+      "name": "TUBO ENCHIMENTO OLEO"
+    },
+    {
+      "group": "3",
+      "subgroup": "46",
+      "name": "TAMPA DE COMBUSTÍVEL"
+    },
+    {
+      "group": "3",
+      "subgroup": "47",
+      "name": "RADIADOR OLEO"
+    },
+    {
+      "group": "3",
+      "subgroup": "48",
+      "name": "BOMBA AGUA + KIT SINCRONISMO"
+    },
+    {
+      "group": "3",
+      "subgroup": "49",
+      "name": "BOMBA DE VÁCUO"
+    },
+    {
+      "group": "9",
+      "subgroup": "28",
+      "name": "CARREGADOR DE BATERIA"
+    },
+    {
+      "group": "9",
+      "subgroup": "29",
+      "name": "SENSORES DE ABS"
+    },
+    {
+      "group": "9",
+      "subgroup": "30",
+      "name": "ELETROVENTILADOR"
+    },
+    {
+      "group": "9",
+      "subgroup": "31",
+      "name": "CINTA DE AIRBAG"
+    }
+  ],
+  "errors": []
+}

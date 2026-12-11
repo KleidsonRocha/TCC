@@ -1,4 +1,5 @@
 import asyncio
+import os
 import threading
 import time
 
@@ -16,6 +17,18 @@ class FakeTurnStore:
         self.owners: dict[str, str] = {}
         self.results: dict[str, dict] = {}
         self.traces: dict[str, dict] = {}
+        self.identities = {}
+        self.sequences = {}
+
+    async def register_message(self, key, fingerprint, ttl_seconds):
+        old = self.identities.setdefault(key, fingerprint)
+        return old == fingerprint
+
+    async def get_sequence(self, key):
+        return self.sequences.get(key)
+
+    async def set_sequence(self, key, sequence, ttl_seconds):
+        self.sequences[key] = sequence
 
     async def bind_trace(
         self, trace_id: str, key: str, conversation_id: str, source: str, ttl_seconds: int
@@ -92,7 +105,7 @@ def _make_app(enable_test_endpoint: bool = True, turn_wait_seconds: float = 35.0
     FakeUseCase.last_call = None
     settings = Settings(
         AGENT_URL="http://agent.local/respond",
-        REDIS_URL="redis://localhost:6379/0",
+        REDIS_URL=os.getenv("REDIS_URL", "redis://localhost:6379/0"),
         ENABLE_TEST_ENDPOINT=enable_test_endpoint,
         TURN_WAIT_SECONDS=turn_wait_seconds,
     )
@@ -177,7 +190,7 @@ def test_send_replays_completed_result_without_processing_twice() -> None:
     app = _make_app(turn_wait_seconds=1)
     app.dependency_overrides[get_process_inbound_message_use_case] = lambda: use_case
     request = {
-        "source": "whatsapp",
+        "source": "whatsapp", "message_id": "source-message-1",
         "conversation_id": "room-1",
         "text": "  Freio   Onix 2010  ",
         "branch_id": 1,
@@ -186,7 +199,7 @@ def test_send_replays_completed_result_without_processing_twice() -> None:
         app.state.turn_store = FakeTurnStore()
         first = client.post("/test/send", json=request)
         second = client.post(
-            "/test/send", json={**request, "text": "freio onix 2010"}
+            "/test/send", json=request
         )
 
     assert first.status_code == second.status_code == 200
@@ -210,7 +223,7 @@ def test_send_repeated_while_processing_returns_same_job_then_result() -> None:
     use_case = SlowUseCase()
     app = _make_app(turn_wait_seconds=0.05)
     app.dependency_overrides[get_process_inbound_message_use_case] = lambda: use_case
-    request = {"source": "whatsapp", "conversation_id": "room-2", "text": "Bieleta"}
+    request = {"source": "whatsapp", "message_id": "source-message-1", "conversation_id": "room-2", "text": "Bieleta"}
     with TestClient(app) as client:
         app.state.turn_store = FakeTurnStore()
         first = client.post("/test/send", json=request)
@@ -256,7 +269,7 @@ def test_send_worker_survives_caller_cancellation() -> None:
             async with httpx.AsyncClient(
                 transport=httpx.ASGITransport(app=app), base_url="http://test"
             ) as client:
-                request = {"conversation_id": "room-3", "text": "Pastilha Onix"}
+                request = {"message_id": "cancelled-message", "conversation_id": "room-3", "text": "Pastilha Onix"}
                 caller = asyncio.create_task(client.post("/test/send", json=request))
                 await asyncio.wait_for(use_case.started.wait(), timeout=1)
                 caller.cancel()
@@ -286,7 +299,7 @@ def test_pending_turn_can_restart_after_worker_shutdown() -> None:
             raise AssertionError("unreachable")
 
     store = FakeTurnStore()
-    request = {"source": "whatsapp", "conversation_id": "room-restart", "text": "Freio"}
+    request = {"source": "whatsapp", "message_id": "source-message-1", "conversation_id": "room-restart", "text": "Freio"}
     first_app = _make_app(turn_wait_seconds=0.05)
     first_app.dependency_overrides[get_process_inbound_message_use_case] = lambda: NeverFinishesUseCase()
     with TestClient(first_app) as client:

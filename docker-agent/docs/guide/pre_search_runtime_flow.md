@@ -1,5 +1,13 @@
 # Fluxo Runtime Do Pre-Search
 
+## Adaptacoes Pos-Banca
+
+Correcoes substituem fatos anteriores e invalidam recuperacao do item ativo,
+preservando irmaos. Gateway usa message_id e serializa conversas no Redis.
+Familia sem regra explicita tem handoff deterministico antes da LLM/busca.
+Evidencias e limites em [Docs/](../../../Docs/ADAPTACOES_POS_BANCA.md).
+
+
 Pedidos com ate 10 resultados apresentam os produtos diretamente. O ERP
 retorna ate 11 para detectar se o limiar foi excedido. Somente acima de 10
 o fluxo inicia a desambiguacao; ao restarem ate 10, apresenta a lista.

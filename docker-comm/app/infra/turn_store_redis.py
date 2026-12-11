@@ -4,10 +4,9 @@ import json
 from redis.asyncio import Redis
 
 
-def turn_key(*, source: str, conversation_id: str, branch_id: int, text: str) -> str:
-    normalized_text = " ".join(text.split()).casefold()
+def turn_key(*, source: str, conversation_id: str, message_id: str) -> str:
     identity = json.dumps(
-        [source, conversation_id, branch_id, normalized_text],
+        [source, conversation_id, message_id],
         ensure_ascii=False,
         separators=(",", ":"),
     )
@@ -17,6 +16,20 @@ def turn_key(*, source: str, conversation_id: str, branch_id: int, text: str) ->
 class RedisTurnStore:
     def __init__(self, redis: Redis) -> None:
         self._redis = redis
+
+    async def register_message(self, key: str, fingerprint: str, ttl_seconds: int) -> bool:
+        return bool(await self._redis.eval(
+            "local old = redis.call('GET', KEYS[1]); "
+            "if old and old ~= ARGV[1] then return 0 end; "
+            "redis.call('SET', KEYS[1], ARGV[1], 'EX', ARGV[2]); return 1",
+            1, f"{key}:identity", fingerprint, ttl_seconds))
+
+    async def get_sequence(self, key: str) -> int | None:
+        value = await self._redis.get(f"{key}:sequence")
+        return int(value) if value is not None else None
+
+    async def set_sequence(self, key: str, sequence: int, ttl_seconds: int) -> None:
+        await self._redis.set(f"{key}:sequence", sequence, ex=ttl_seconds)
 
     def _lock_key(self, key: str) -> str:
         return f"{key}:lock"

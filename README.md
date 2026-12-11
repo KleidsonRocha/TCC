@@ -9,6 +9,7 @@ Este arquivo e o ponto de entrada para instalar e rodar tudo em outra maquina.
 
 ## Documentacao E Arquivos Versionados
 
+- [Entrega final e adaptacoes pos-banca](Docs/README.md): artigo, apresentacao, regressoes, comandos e manifestos locais para revisao, sem commit/publicacao nesta etapa.
 - [Mapa da documentacao do agente](docker-agent/docs/README.md): guias atuais, decisoes, progresso e historico tecnico.
 - [Guia do gateway](docker-comm/docs/guia_execucao_e_implementacao.md): execucao e integracao do canal.
 - [Evidencias do artigo](evidencias/README.md): fontes das Tabelas 5 a 12, scripts, rubricas e relatorios arquivados para consulta pela banca.
@@ -28,7 +29,7 @@ O código da ablação final de 26–27/10/2026 é o commit
 evidências é posterior: ele não deve ser confundido com a versão executada.
 A [conferência do código congelado](evidencias/VERSAO_EXPERIMENTAL.json)
 compara 178 arquivos com esse commit; a única divergência é um TODO documental.
-Código de execução e testes correspondem à versão experimental.
+Essa conferencia descreve o snapshot historico; o checkout pos-banca tem mudancas posteriores registradas em [Docs/](Docs/README.md).
 
 | Tabela do artigo | Experimento | Script de conferência | Arquivo de origem versionado |
 |---|---|---|---|
@@ -304,3 +305,22 @@ O caminho recomendado para instalar em outra maquina e via Docker. Para desenvol
 O servico `trainer` do `docker-agent` e opcional e so e usado para fine-tuning. Para esse fluxo, a maquina pode precisar de GPU NVIDIA, drivers atualizados e suporte de GPU no Docker/WSL.
 
 Para apenas rodar o sistema e testar a interface, o `trainer` nao e necessario.
+
+
+## Revisao Pos-Banca De 11/12/2026
+
+As adaptacoes locais de contexto, idempotencia por `message_id`, ambiguidade de
+termos populares, gate para familias sem regra e telemetria estao descritas em
+[Docs/ADAPTACOES_POS_BANCA.md](Docs/ADAPTACOES_POS_BANCA.md). A pasta mantem o
+artigo disponivel, a apresentacao entregue pelo autor e os relatorios de testes
+antes/depois. A verificacao historica acima nao comprova este codigo alterado;
+use o fingerprint e os XML da nova validacao. A versao-base da revisao e
+`1136462c51679c4ecee3dbeecf66af983b15d7fe`.
+
+O contrato atual do gateway exige preservar o `message_id` da mensagem de origem
+nos reenvios. Sem ID, cada chamada inicia um turno novo; para consultar o mesmo
+processamento, use `trace_id`. Configuracao e limites em
+[docker-comm/README.md](docker-comm/README.md).
+
+Esta preparacao nao realizou commit, push ou atualizacao da VPS/Forge. A
+publicacao em `mlucas/tcc-105087-kleidson` fica para depois da revisao do autor.

@@ -184,6 +184,7 @@ def _send_message(*, text: str) -> dict[str, Any]:
         "source": st.session_state.source,
         "conversation_id": st.session_state.conversation_id,
         "text": text,
+        "message_id": str(uuid4()),
         "branch_id": int(st.session_state.branch_id),
     }
 

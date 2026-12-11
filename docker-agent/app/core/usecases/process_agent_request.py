@@ -128,6 +128,27 @@ class ProcessAgentRequestUseCase:
         )
 
     async def execute(self, payload: AgentRequestV1) -> ProcessResult:
+        begin_request = getattr(self._pre_search_validator, "begin_validation_request", None)
+        if callable(begin_request):
+            begin_request()
+        started_at = time.perf_counter()
+        result = None
+        try:
+            result = await self._execute(payload)
+            return result
+        finally:
+            metrics = getattr(self._pre_search_validator, "request_metrics", lambda: {})()
+            self._logger.info("agent_turn_metrics", extra={
+                "catalog_version": getattr(self._pre_search_validator, "catalog_version", "unknown"),
+                "path": result.tool_trace.pre_search_path if result else "error",
+                "latency_ms": round((time.perf_counter() - started_at) * 1000, 2),
+                "llm_residual": metrics.get("llm_residual", 0),
+                "search": int(bool(result and "search_parts" in result.tool_trace.used_tools)),
+                "handoff": int(bool(result and result.handoff.required)),
+                "error": int(result is None),
+            })
+
+    async def _execute(self, payload: AgentRequestV1) -> ProcessResult:
         self._request_audit_info.set({})
         validate_schema_version(payload.schema_version)
         query = validate_message_text(payload.message.text)
@@ -441,12 +462,12 @@ class ProcessAgentRequestUseCase:
                         },
                     )
                     item_results.append(ItemSearchResult(
-                        item=item_criteria_row, status="error", error_message=str(exc)
+                        item=item_criteria_row, status="error", error_message="ERP indisponivel"
                     ))
                 except Exception as exc:
                     self._logger.exception("multi_item_search_failed")
                     item_results.append(ItemSearchResult(
-                        item=item_criteria_row, status="error", error_message=str(exc)
+                        item=item_criteria_row, status="error", error_message="Busca de pecas indisponivel."
                     ))
         # Keep the legacy single-result flow below for one item.
         items = item_results[0].products if len(item_results) == 1 else []
@@ -850,11 +871,7 @@ class ProcessAgentRequestUseCase:
         engine, side or another search filter starts a fresh validation/search;
         it must never be interpreted as an option selection from the old list.
         """
-        if (
-            incoming_state is None
-            or incoming_state.pending_slot != RESULT_DISAMBIGUATION_SLOT
-            or incoming_state.result_disambiguation is None
-        ):
+        if incoming_state is None:
             return incoming_state, False
 
         extractor = getattr(
@@ -869,12 +886,25 @@ class ProcessAgentRequestUseCase:
         except Exception:
             return incoming_state, False
 
+        # A typed engine/version answer can contain model-like tokens (4X4,
+        # 460). Let the contextual resolver prove those values before treating
+        # them as a different vehicle. Explicit corrections still take priority.
+        if (
+            incoming_state.pending_slot in {"engine", "variant"}
+            and not current_criteria.part_query
+            and not re.search(r"\b(?:corrija|corrigindo|correcao|perdao|desculp[ae]|na verdade|troque|carro|veiculo|modelo)\b", normalize_pre_search_text(query))
+        ):
+            return incoming_state, False
+
         previous_values = incoming_state.criteria.model_dump(exclude_none=False)
         current_values = current_criteria.model_dump(exclude_none=False)
-        offered_resolution = resolve_result_disambiguation(
-            query, incoming_state.result_disambiguation
-        )
-        is_option_answer = offered_resolution.kind in {"selected", "listed", "ask"}
+        # A bare year answering the year/model question is not a numeric model.
+        if incoming_state.pending_slot in {"vehicle_year", "vehicle_model"} and re.fullmatch(r"\s*(?:19|20)\d{2}\s*", query):
+            current_values["vehicle_model"] = None
+        is_option_answer = False
+        if incoming_state.result_disambiguation is not None:
+            offered_resolution = resolve_result_disambiguation(query, incoming_state.result_disambiguation)
+            is_option_answer = offered_resolution.kind in {"selected", "listed", "ask"}
         changed_fields = [
             field_name
             for field_name in RESULT_DISAMBIGUATION_FILTER_FIELDS
@@ -883,6 +913,8 @@ class ProcessAgentRequestUseCase:
                 current_values.get(field_name),
             )
             or (
+                incoming_state.result_disambiguation is not None
+                and
                 not is_option_answer
                 and previous_values.get(field_name) in (None, "", [])
                 and current_values.get(field_name) not in (None, "", [])
@@ -891,13 +923,24 @@ class ProcessAgentRequestUseCase:
         if not changed_fields:
             return incoming_state, False
 
-        # Keep the old criteria solely so the validator can recover an omitted
-        # family ("corrigindo, o carro e um Corsa...").  The corrected values
-        # from the current message win during validation.  Candidates, items
-        # and cached item results are intentionally not carried forward.
+        if "vehicle_model" in changed_fields:
+            for field in ("vehicle_brand", "vehicle_year", "engine", "variant", "fuel", "transmission"):
+                previous_values[field] = None
+        elif "vehicle_year" in changed_fields:
+            for field in ("engine", "variant"):
+                previous_values[field] = None
+        # Only the active item loses its old results; siblings retain their
+        # criteria and completed searches.
+        retained = list(incoming_state.item_results or [])
+        index = incoming_state.active_item_index
+        if index is not None and index < len(retained):
+            retained[index] = ItemSearchResult(item=incoming_state.criteria, status="pending")
         return (
             ConversationState(
-                criteria=incoming_state.criteria,
+                criteria=SearchCriteria.model_validate(previous_values),
+                items=incoming_state.items,
+                active_item_index=index,
+                item_results=retained or None,
                 pending_slot=changed_fields[0],
                 last_decision="ask",
             ),
@@ -994,9 +1037,6 @@ class ProcessAgentRequestUseCase:
         last_messages: list[dict[str, str]],
         incoming_state: ConversationState | None,
     ) -> tuple[PreSearchValidation, str, list[str]]:
-        begin_request = getattr(self._pre_search_validator, "begin_validation_request", None)
-        if callable(begin_request):
-            begin_request()
         prepare_follow_up = getattr(self._pre_search_validator, "prepare_follow_up", None)
         if (
             callable(prepare_follow_up) and incoming_state is not None
@@ -1068,6 +1108,8 @@ class ProcessAgentRequestUseCase:
                     exc_info=True,
                 )
             else:
+                if isinstance(deterministic_ask_result, PreSearchValidation) and deterministic_ask_result.decision == "handoff":
+                    return deterministic_ask_result, "deterministic_handoff", ["pre_search_deterministic"]
                 if (
                     isinstance(deterministic_ask_result, PreSearchValidation)
                     and deterministic_ask_result.decision == "ask"

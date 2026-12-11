@@ -1,5 +1,23 @@
 # Comandos Operacionais
 
+## Reproducao Pos-Banca
+
+Da raiz, ./Docs/REPRODUCAO.ps1 executa suites com PostgreSQL/Redis, preview
+com rollback, selecao dry-run e conferencia das evidencias. -CompararBaseline
+repete os casos novos sobre versao anterior isolada. Nao faz commit/push/deploy.
+Suites controladas nao equivalem a repetir inferencia ou ranking comercial.
+
+No diretorio docker-agent:
+
+```bash
+python -m scripts.catalog.validate_catalog_sources --output .tmp/eval/catalogo.json
+python -m scripts.eval.summarize_telemetry .tmp/eval/log.jsonl --output .tmp/eval/telemetria.json
+```
+
+O agregador aceita agent_turn_metrics, separa catalogo/caminho e exige 20
+amostras para P95. Logs nao incluem texto, produtos ou identificadores de cliente.
+
+
 Execute os comandos abaixo a partir da raiz do projeto: `docker-agent/`.
 
 Este guia concentra o caminho operacional mais curto para a stack atual:

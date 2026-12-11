@@ -211,7 +211,7 @@ def build_payload(target: str, scenario: Scenario, turn: Turn, trace_id: str,
     resolved_conversation_id = conversation_id or f"eval-{scenario.scenario_id}"
     if target == "comm":
         return {"source": "eval", "conversation_id": resolved_conversation_id,
-                "text": turn.message, "branch_id": 1}
+                "text": turn.message, "branch_id": 1, "message_id": trace_id}
     # Keep the evaluator safe when a caller supplies a captured context instead
     # of the incremental history built by main(). A current/future user turn
     # must never be sent as context for the turn being evaluated.

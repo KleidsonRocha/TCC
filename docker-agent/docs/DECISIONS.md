@@ -1,5 +1,30 @@
 # Registro De Decisoes Tecnicas
 
+## Revisao Pos-Banca Em 11/12/2026
+
+Correcoes substituem atributos na mesma frase e nos follow-ups. Invalidar a
+recuperacao do item ativo, preservando irmaos. Historico de usuario e percorrido
+cronologicamente; trocar veiculo/ano invalida aplicacao herdada. Respostas de
+motor/versao continuam passando pela prova contextual, inclusive 4X4/460.
+
+No gateway, message_id identifica a mensagem por conversa e canal; texto nao
+define idempotencia. Concessoes por mensagem e conversa impedem duplicacao
+concorrente e sobrescrita. Sequencia opcional da origem rejeita atrasados;
+sem ela vale a aquisicao da concessao. Retencao e limitada; crash externo nao
+garante exactly-once. Erros 502/503 ou de leitura nao repetem inferencia.
+
+Termos populares sem mapeamento validado pedem componente/funcao. Ausencia de
+regra explicita impede pesquisa automatica da familia, inclusive multi-item.
+Validacao de fontes e preview transacional precedem aplicacao. Curadoria das
+29 lacunas e segregacao de privilegios de producao continuam manuais; a conta
+local superusuaria nao comprova privilegios minimos no ambiente publicado.
+
+Telemetria por requisicao registra caminho, LLM residual, busca, handoff e tempo,
+com hash do catalogo. Logs omitem texto, filtros, produtos e cliente. Agregacao
+usa mediana e P95 com pelo menos 20 amostras por versao/caminho. Evidencias em
+[Docs/](../../Docs/README.md); publicacao e ativacao dependem do aceite do autor.
+
+
 ## Viscosidade De Oleo Sem Ampliar O Payload Em 14/10/2026
 
 - Manter viscosidade em `SearchCriteria.variant`, sem adicionar campo ao

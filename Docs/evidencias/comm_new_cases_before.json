@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tests.test_banca_idempotency.test_banca_same_text_distinct_ids_are_two_turns_and_replay_is_cached[memory]",
+    "status": "failed",
+    "seconds": 1.047,
+    "observations": null,
+    "assertion": "AssertionError: assert 'ada9235d-71c7-4e6b-88c9-f6b8de9f1935' != 'ada9235d-71c7-4e6b-88c9-f6b8de9f1935'"
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_legacy_messages_without_id_are_distinct_turns[memory]",
+    "status": "failed",
+    "seconds": 0.517,
+    "observations": null,
+    "assertion": "assert 1 == 2\n +  where 1 = <test_banca_idempotency.CountingUseCase object at 0x796c5dc37ad0>.calls"
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload0]",
+    "status": "failed",
+    "seconds": 0.517,
+    "observations": null,
+    "assertion": "AssertionError: assert 200 == 422\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/test/send', json={'message_id': ' ', 'text': 'pastilha'})\n +      where post = <starlette.testclient.TestClient object at 0x796c5d292e90>.post"
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload1]",
+    "status": "failed",
+    "seconds": 0.52,
+    "observations": null,
+    "assertion": "AssertionError: assert 200 == 422\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/test/send', json={'message_id': 'm1', 'text': 'pastilha'})\n +      where post = <starlette.testclient.TestClient object at 0x796c5d2d0190>.post"
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload2]",
+    "status": "failed",
+    "seconds": 0.521,
+    "observations": null,
+    "assertion": "AssertionError: assert 200 == 422\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/test/send', json={'message_sequence': 1, 'text': 'pastilha'})\n +      where post = <starlette.testclient.TestClient object at 0x796c5d271990>.post"
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload3]",
+    "status": "failed",
+    "seconds": 0.521,
+    "observations": null,
+    "assertion": "AssertionError: assert 200 == 422\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/test/send', json={'conversation_id': 'synthetic', 'message_id': 'm1', 'message_sequence': -1, 'text': 'pastilha'})\n +      where post = <starlette.testclient.TestClient object at 0x796c5d2af350>.post"
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_out_of_order_message_does_not_change_conversation[memory]",
+    "status": "failed",
+    "seconds": 0.516,
+    "observations": null,
+    "assertion": "assert 200 == 409\n +  where 200 = <Response [200 OK]>.status_code"
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_concurrent_duplicates_run_once_and_distinct_turns_serialize[memory]",
+    "status": "failed",
+    "seconds": 0.535,
+    "observations": null,
+    "assertion": "assert (1 == 4)\n +  where 1 = <test_banca_idempotency.CountingUseCase object at 0x796c5d2c54d0>.calls"
+  }
+]

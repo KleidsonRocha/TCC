@@ -12,9 +12,13 @@ import psycopg
 from app.config import Settings
 from app.infra.postgres_conninfo import build_catalog_conninfo
 from app.infra.pre_search_text import normalize_pre_search_text
+from scripts.catalog.validate_catalog_sources import validate_sources
 
 
 def apply_updates(conn, root: Path) -> dict[str, int]:
+    report = validate_sources(root)
+    if report['errors']:
+        raise ValueError('Catalogo invalido: ' + '; '.join(report['errors']))
     sql = (root / "pre_search_init.sql").read_text(encoding="utf-8")
     schema = sql.split("-- BEGIN VARIANT ALIAS SCHEMA", 1)[1].split("-- END VARIANT ALIAS SCHEMA", 1)[0]
     conn.execute(schema)

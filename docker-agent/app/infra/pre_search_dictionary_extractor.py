@@ -45,6 +45,7 @@ class RequestIntent:
 
 
 class DictionaryPreSearchExtractor:
+    _CORRECTION = re.compile(r"\b(?:perdao|desculp[ae]|corrija|corrigindo|correcao|na verdade)\b\s*[,;:.!-]?\s*(?:e\s+)?")
     _MIN_FUZZY_TOKEN_LENGTH = 4
     _SINGLE_TOKEN_FUZZY_GAP = 0.05
     _MULTI_TOKEN_FUZZY_GAP = 0.03
@@ -84,12 +85,18 @@ class DictionaryPreSearchExtractor:
         *,
         last_messages: list[dict[str, Any]] | None = None,
     ) -> SearchCriteria:
-        normalized_message = normalize_pre_search_text(message_text)
         intent = self.resolve_request_intent(message_text)
-        normalized_context = self._build_context_text(last_messages)
-
         primary = self._extract_from(intent.text, raw_text=intent.text)
-        fallback = self._extract_from(normalized_context, raw_text=normalized_context)
+        # Fold user turns in order: concatenation keeps the first old year or
+        # engine and turns a correction into contradictory evidence.
+        fallback = SearchCriteria()
+        for message in last_messages or []:
+            if message.get("role") != "user":
+                continue
+            previous = self.resolve_request_intent(str(message.get("text") or ""))
+            if previous.unresolved_reason:
+                continue
+            fallback = self._merge(primary=self._extract_from(previous.text, raw_text=previous.text), fallback=fallback)
         return self._merge(primary=primary, fallback=fallback)
 
     def resolve_request_intent(self, message_text: str) -> RequestIntent:
@@ -102,6 +109,20 @@ class DictionaryPreSearchExtractor:
         normalized = normalize_pre_search_text(message_text)
         if not normalized:
             return RequestIntent(text="")
+
+        correction = self._CORRECTION.search(normalized)
+        if correction:
+            before, after = normalized[:correction.start()].strip(), normalized[correction.end():].strip()
+            if not after:
+                return RequestIntent(text=normalized, unresolved_reason="unresolved_correction")
+            resolved = self.resolve_request_intent(after)
+            if resolved.unresolved_reason or not before:
+                return resolved
+            prior = self.resolve_request_intent(before)
+            if prior.unresolved_reason:
+                return prior
+            # Preserve the marker for attribute-level merging during extraction.
+            return RequestIntent(text=before + " corrigindo " + resolved.text)
 
         replacement = re.search(
             r"\bnao\s+(?:quero|preciso|procuro|busco)\s+[^,;.!?]+"
@@ -193,6 +214,8 @@ class DictionaryPreSearchExtractor:
         normalized = intent.text
         if not normalized or intent.unresolved_reason:
             return []
+        if self._CORRECTION.search(normalized):
+            return [self._extract_from(normalized, raw_text=normalized)]
         anchored_items = self._extract_items_from_part_spans(normalized)
         if anchored_items:
             return anchored_items
@@ -358,6 +381,11 @@ class DictionaryPreSearchExtractor:
         return bool(match and match.canonical == normalized_canonical)
 
     def _extract_from(self, normalized_text: str, *, raw_text: str) -> SearchCriteria:
+        correction = self._CORRECTION.search(normalized_text)
+        if correction:
+            before, after = normalized_text[:correction.start()], normalized_text[correction.end():]
+            return self._merge(primary=self._extract_from(after, raw_text=after),
+                               fallback=self._extract_from(before, raw_text=before))
         # An explicit application after a product description owns its vehicle
         # fields. Model/year tokens in the title remain product context.
         vehicle_text = normalized_text
@@ -413,8 +441,15 @@ class DictionaryPreSearchExtractor:
 
     @staticmethod
     def _merge(*, primary: SearchCriteria, fallback: SearchCriteria) -> SearchCriteria:
-        same_vehicle = not primary.vehicle_model or not fallback.vehicle_model or primary.vehicle_model == fallback.vehicle_model
+        same_vehicle = not primary.vehicle_model or not fallback.vehicle_model or primary.vehicle_model == fallback.vehicle_model or DictionaryPreSearchExtractor._is_year_like_model(fallback.vehicle_model)
         same_component = not primary.part_query or not fallback.part_query or primary.part_query == fallback.part_query
+        if not same_vehicle:
+            # A different car needs its own application. Never inherit the
+            # previous manufacturer's year, engine or version as proven facts.
+            fallback = fallback.model_copy(update={key: None for key in (
+                "vehicle_brand", "vehicle_year", "engine", "variant", "fuel", "transmission")})
+        elif primary.vehicle_year and fallback.vehicle_year and primary.vehicle_year != fallback.vehicle_year:
+            fallback = fallback.model_copy(update={"engine": None, "variant": None})
         return SearchCriteria(
             part_query=primary.part_query or fallback.part_query,
             part_code=primary.part_code or fallback.part_code,

@@ -1,4 +1,6 @@
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
+import hashlib
+import json
 
 
 @dataclass(frozen=True)
@@ -34,3 +36,17 @@ class PreSearchCatalog:
     variant_aliases_by_model: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     family_title_patterns: dict[str, str] = field(default_factory=dict)
     ambiguous_part_aliases: set[str] = field(default_factory=set)
+    unreviewed_families: set[str] = field(default_factory=set)
+
+    def fingerprint(self) -> str:
+        """Content version of the loaded catalog, including runtime DB edits."""
+        def canonical(value):
+            if isinstance(value, dict):
+                return {key: canonical(item) for key, item in sorted(value.items())}
+            if isinstance(value, set):
+                return sorted((canonical(item) for item in value), key=lambda item: json.dumps(item, sort_keys=True))
+            if isinstance(value, (list, tuple)):
+                return [canonical(item) for item in value]
+            return value
+        content = json.dumps(canonical(asdict(self)), ensure_ascii=True, sort_keys=True)
+        return hashlib.sha256(content.encode("utf-8")).hexdigest()

@@ -1,0 +1,1822 @@
+[
+  {
+    "id": "tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[Preciso de pastilha dianteira para Onix 2018 1.4. Perdao, quero a traseira.-position-rear]",
+    "expected": "Substituir somente o atributo corrigido e pesquisar uma vez com a aplicacao final",
+    "before": "failed",
+    "before_assertion": "assert 0 == 1\n +  where 0 = len([])\n +    where [] = <test_banca_regressions.Tools object at 0x7c3f8f571f90>.calls",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "Preciso de pastilha dianteira para Onix 2018 1.4. Perdao, quero a traseira.",
+        "incoming_criteria": null,
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2018,
+            "engine": "1.4",
+            "side": null,
+            "position": "rear",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 25.54,
+          "stage_latency_ms": {
+            "pre_search_validator": 23.64,
+            "response_assembly": 1.17,
+            "search_parts": 0.67
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "rear",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[pastilha dianteira Onix 2018 1.4, corrigindo motor 1.0-engine-1.0]",
+    "expected": "Substituir somente o atributo corrigido e pesquisar uma vez com a aplicacao final",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "pastilha dianteira Onix 2018 1.4, corrigindo motor 1.0",
+        "incoming_criteria": null,
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2018,
+            "engine": "1.0",
+            "side": null,
+            "position": "front",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 2.41,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.47,
+            "response_assembly": 0.63,
+            "search_parts": 0.28
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.0",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[pastilha dianteira Onix 2018 1.4, na verdade Corsa 2010 1.6-vehicle_model-CORSA]",
+    "expected": "Substituir somente o atributo corrigido e pesquisar uma vez com a aplicacao final",
+    "before": "passed",
+    "before_assertion": null,
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "pastilha dianteira Onix 2018 1.4, na verdade Corsa 2010 1.6",
+        "incoming_criteria": null,
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "CORSA",
+            "vehicle_year": 2010,
+            "engine": "1.6",
+            "side": null,
+            "position": "front",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 3.45,
+          "stage_latency_ms": {
+            "pre_search_validator": 2.68,
+            "response_assembly": 0.5,
+            "search_parts": 0.22
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "CORSA",
+          "vehicle_year": 2010,
+          "engine": "1.6",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[pastilha dianteira Onix 2018 1.4, corrigindo ano 2019-vehicle_year-2019]",
+    "expected": "Substituir somente o atributo corrigido e pesquisar uma vez com a aplicacao final",
+    "before": "failed",
+    "before_assertion": "AssertionError: assert None == 'pastilhas de freio'\n +  where None = SearchCriteria(part_query=None, part_code='ANO-2019', preferred_product_brand=None, vehicle_brand=None, vehicle_model=... engine=None, side=None, position=None, axle=None, variant=None, fuel=None, transmission=None, abs=None, quantity=None).part_query",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "pastilha dianteira Onix 2018 1.4, corrigindo ano 2019",
+        "incoming_criteria": null,
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": "ANO-2019",
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2019,
+            "engine": null,
+            "side": null,
+            "position": "front",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 3.17,
+          "stage_latency_ms": {
+            "pre_search_validator": 2.43,
+            "response_assembly": 0.4,
+            "search_parts": 0.31
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": "ANO-2019",
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2019,
+          "engine": null,
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[traseira-position-rear]",
+    "expected": "A resposta curta substitui o campo do item ativo sem restaurar historico antigo",
+    "before": "passed",
+    "before_assertion": null,
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "traseira",
+        "incoming_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2018,
+            "engine": "1.4",
+            "side": null,
+            "position": "rear",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 2.77,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.67,
+            "response_assembly": 0.32,
+            "search_parts": 0.24
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "rear",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[Perdao, quero a traseira-position-rear]",
+    "expected": "A resposta curta substitui o campo do item ativo sem restaurar historico antigo",
+    "before": "passed",
+    "before_assertion": null,
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "Perdao, quero a traseira",
+        "incoming_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2018,
+            "engine": "1.4",
+            "side": null,
+            "position": "rear",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 1.78,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.01,
+            "response_assembly": 0.16,
+            "search_parts": 0.31
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "rear",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[1.0-engine-1.0]",
+    "expected": "A resposta curta substitui o campo do item ativo sem restaurar historico antigo",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "1.0",
+        "incoming_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2018,
+            "engine": "1.0",
+            "side": null,
+            "position": "front",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 2.58,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.7,
+            "response_assembly": 0.4,
+            "search_parts": 0.24
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.0",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[2019-vehicle_year-2019]",
+    "expected": "A resposta curta substitui o campo do item ativo sem restaurar historico antigo",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "2019",
+        "incoming_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2019,
+            "engine": null,
+            "side": null,
+            "position": "front",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 1.77,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.18,
+            "response_assembly": 0.14,
+            "search_parts": 0.19
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2019,
+          "engine": null,
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[Corsa 2010 1.6-vehicle_model-CORSA]",
+    "expected": "A resposta curta substitui o campo do item ativo sem restaurar historico antigo",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "Corsa 2010 1.6",
+        "incoming_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "CORSA",
+            "vehicle_year": 2010,
+            "engine": "1.6",
+            "side": null,
+            "position": "front",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 3.13,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.59,
+            "response_assembly": 0.31,
+            "search_parts": 0.88
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "CORSA",
+          "vehicle_year": 2010,
+          "engine": "1.6",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_history_uses_latest_user_correction_and_ignores_assistant",
+    "expected": "Usar ano/motor mais recentes do usuario; ignorar fatos do assistant",
+    "before": "failed",
+    "before_assertion": "AssertionError: assert ('ONIX', 2018, '1.0', 'rear') == ('ONIX', 2019, '1.0', 'rear')\n  \n  At index 1 diff: 2018 != 2019\n  Use -v to get more diff",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "traseira",
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2019,
+          "engine": "1.0",
+          "side": null,
+          "position": "rear",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "context": "Historico sintetico de dois turnos de usuario e um de assistant descrito no teste"
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_vehicle_change_requires_new_application",
+    "expected": "Solicitar nova aplicacao sem herdar ano/motor do veiculo anterior",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "corrigindo Corsa",
+        "incoming_criteria": {
+          "part_query": "radiador",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 2.12,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.66,
+            "response_assembly": 0.13
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": "radiador",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "CORSA",
+          "vehicle_year": null,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "vehicle_year",
+            "prompt": "Qual o ano do veiculo?"
+          }
+        ],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_correction_changes_only_active_item_and_invalidates_its_products",
+    "expected": "Invalidar produtos somente do item ativo e preservar o irmao",
+    "before": "passed",
+    "before_assertion": null,
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "traseira",
+        "incoming_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2018,
+            "engine": null,
+            "side": null,
+            "position": "rear",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 2.41,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.02,
+            "response_assembly": 0.79,
+            "search_parts": 0.19
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": "rear",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[burrinho]",
+    "expected": "Perguntar componente e funcao sem pesquisar nem chamar a LLM",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "Preciso de um burrinho para o meu carro",
+        "incoming_criteria": null,
+        "searched_criteria": [],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 1.53,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.35,
+            "response_assembly": 0.16
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": null,
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": null,
+          "vehicle_year": null,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "part_query",
+            "prompt": "Qual o componente e a funcao de \"burrinho\"? Esse nome identifica pecas diferentes."
+          }
+        ],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[burrinhos]",
+    "expected": "Perguntar componente e funcao sem pesquisar nem chamar a LLM",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "Preciso de um burrinhos para o meu carro",
+        "incoming_criteria": null,
+        "searched_criteria": [],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 1.61,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.44,
+            "response_assembly": 0.15
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": null,
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": null,
+          "vehicle_year": null,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "part_query",
+            "prompt": "Qual o componente e a funcao de \"burrinhos\"? Esse nome identifica pecas diferentes."
+          }
+        ],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[cebolao]",
+    "expected": "Perguntar componente e funcao sem pesquisar nem chamar a LLM",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "Preciso de um cebolao para o meu carro",
+        "incoming_criteria": null,
+        "searched_criteria": [],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 1.38,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.23,
+            "response_assembly": 0.14
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": null,
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": null,
+          "vehicle_year": null,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "part_query",
+            "prompt": "Qual o componente e a funcao de \"cebolao\"? Esse nome identifica pecas diferentes."
+          }
+        ],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[ceboloes]",
+    "expected": "Perguntar componente e funcao sem pesquisar nem chamar a LLM",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "Preciso de um ceboloes para o meu carro",
+        "incoming_criteria": null,
+        "searched_criteria": [],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 1.72,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.48,
+            "response_assembly": 0.22
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": null,
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": null,
+          "vehicle_year": null,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "part_query",
+            "prompt": "Qual o componente e a funcao de \"ceboloes\"? Esse nome identifica pecas diferentes."
+          }
+        ],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[cebol\\xe3o]",
+    "expected": "Perguntar componente e funcao sem pesquisar nem chamar a LLM",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "Preciso de um cebolão para o meu carro",
+        "incoming_criteria": null,
+        "searched_criteria": [],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 1.68,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.5,
+            "response_assembly": 0.16
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": null,
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": null,
+          "vehicle_year": null,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "part_query",
+            "prompt": "Qual o componente e a funcao de \"cebolao\"? Esse nome identifica pecas diferentes."
+          }
+        ],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[cebol\\xf5es]",
+    "expected": "Perguntar componente e funcao sem pesquisar nem chamar a LLM",
+    "before": "failed",
+    "before_assertion": "Failed: Unexpected residual LLM",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "Preciso de um cebolões para o meu carro",
+        "incoming_criteria": null,
+        "searched_criteria": [],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 2.94,
+          "stage_latency_ms": {
+            "pre_search_validator": 2.36,
+            "response_assembly": 0.54
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": null,
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": null,
+          "vehicle_year": null,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "part_query",
+            "prompt": "Qual o componente e a funcao de \"ceboloes\"? Esse nome identifica pecas diferentes."
+          }
+        ],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_mandatory_engine_is_asked_before_product_search",
+    "expected": "Perguntar motorizacao antes da pesquisa",
+    "before": "passed",
+    "before_assertion": null,
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "radiador Onix 2018",
+        "incoming_criteria": null,
+        "searched_criteria": [],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 3.09,
+          "stage_latency_ms": {
+            "pre_search_validator": 2.53,
+            "response_assembly": 0.53
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": "radiador",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "engine",
+            "prompt": "Qual a motorizacao do veiculo?",
+            "options": [
+              "1.0",
+              "1.6",
+              "2.0",
+              "Nao sei"
+            ]
+          }
+        ],
+        "handoff": false
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_unknown_engine_handoff_preserves_confirmed_context",
+    "expected": "Encaminhar sem repetir pergunta e preservar contexto confirmado",
+    "before": "passed",
+    "before_assertion": null,
+    "after": "passed",
+    "obtained": [
+      {
+        "input": "nao sei a motorizacao",
+        "incoming_criteria": {
+          "part_query": "radiador",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [],
+        "catalog_version": "a83e1a88ef9f55866b4e1a0e5d75863f8ab9cb7fcfaf40588020ed9f5e6dd134",
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic"
+          ],
+          "latency_ms": 2.1,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.54,
+            "response_assembly": 0.16
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "radiador",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": true
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_same_text_distinct_ids_are_two_turns_and_replay_is_cached[memory]",
+    "expected": "Dois IDs distintos geram dois turnos; replay retorna o mesmo trace; conflito recebe 409",
+    "before": "failed",
+    "before_assertion": "AssertionError: assert 'ada9235d-71c7-4e6b-88c9-f6b8de9f1935' != 'ada9235d-71c7-4e6b-88c9-f6b8de9f1935'",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": {
+          "conversation_id": "banca-231162b1ff6f4f6b820118b42aaf6866",
+          "text": "preciso de pastilha",
+          "message_id": "m1"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-231162b1ff6f4f6b820118b42aaf6866",
+          "trace_id": "ad4258e4-a4d3-4b19-8bf4-88ed8988139d",
+          "message_id": "m1",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: preciso de pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-231162b1ff6f4f6b820118b42aaf6866",
+          "text": "preciso de pastilha",
+          "message_id": "m2"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-231162b1ff6f4f6b820118b42aaf6866",
+          "trace_id": "849c4802-e02c-49ac-bcc9-89fed2728cfa",
+          "message_id": "m2",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: preciso de pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-231162b1ff6f4f6b820118b42aaf6866",
+          "text": "preciso de pastilha",
+          "message_id": "m1"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-231162b1ff6f4f6b820118b42aaf6866",
+          "trace_id": "ad4258e4-a4d3-4b19-8bf4-88ed8988139d",
+          "message_id": "m1",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: preciso de pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-231162b1ff6f4f6b820118b42aaf6866",
+          "text": "outro conteudo",
+          "message_id": "m1"
+        },
+        "http_status": 409,
+        "obtained": {
+          "detail": "message_id ja utilizado com outro conteudo."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_legacy_messages_without_id_are_distinct_turns[memory]",
+    "expected": "Sem ID cada chamada inicia turno distinto",
+    "before": "failed",
+    "before_assertion": "assert 1 == 2\n +  where 1 = <test_banca_idempotency.CountingUseCase object at 0x796c5dc37ad0>.calls",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": {
+          "conversation_id": "banca-ff3b60f24594471e86e19a43a428bef0",
+          "text": "pastilha"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-ff3b60f24594471e86e19a43a428bef0",
+          "trace_id": "a73ab215-f2be-4a7c-a1e2-516c20d5e3ba",
+          "message_id": "328e2fd6-8298-45ef-8e20-aeb6638b16e3",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-ff3b60f24594471e86e19a43a428bef0",
+          "text": "pastilha"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-ff3b60f24594471e86e19a43a428bef0",
+          "trace_id": "19ff21a6-e06c-431f-b3f4-e7cc7d43d372",
+          "message_id": "da5f4c68-7219-46be-8da0-b5d22a104688",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload0]",
+    "expected": "Entrada invalida recebe 422 antes de processar",
+    "before": "failed",
+    "before_assertion": "AssertionError: assert 200 == 422\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/test/send', json={'message_id': ' ', 'text': 'pastilha'})\n +      where post = <starlette.testclient.TestClient object at 0x796c5d292e90>.post",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": {
+          "text": "pastilha",
+          "message_id": " "
+        },
+        "http_status": 422,
+        "obtained": {
+          "detail": [
+            {
+              "type": "value_error",
+              "loc": [
+                "body",
+                "message_id"
+              ],
+              "msg": "Value error, message_id deve identificar a mensagem de origem",
+              "input": " ",
+              "ctx": {
+                "error": {}
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload1]",
+    "expected": "Entrada invalida recebe 422 antes de processar",
+    "before": "failed",
+    "before_assertion": "AssertionError: assert 200 == 422\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/test/send', json={'message_id': 'm1', 'text': 'pastilha'})\n +      where post = <starlette.testclient.TestClient object at 0x796c5d2d0190>.post",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": {
+          "text": "pastilha",
+          "message_id": "m1"
+        },
+        "http_status": 422,
+        "obtained": {
+          "detail": [
+            {
+              "type": "value_error",
+              "loc": [
+                "body"
+              ],
+              "msg": "Value error, conversation_id e obrigatorio com message_id",
+              "input": {
+                "text": "pastilha",
+                "message_id": "m1"
+              },
+              "ctx": {
+                "error": {}
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload2]",
+    "expected": "Entrada invalida recebe 422 antes de processar",
+    "before": "failed",
+    "before_assertion": "AssertionError: assert 200 == 422\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/test/send', json={'message_sequence': 1, 'text': 'pastilha'})\n +      where post = <starlette.testclient.TestClient object at 0x796c5d271990>.post",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": {
+          "text": "pastilha",
+          "message_sequence": 1
+        },
+        "http_status": 422,
+        "obtained": {
+          "detail": [
+            {
+              "type": "value_error",
+              "loc": [
+                "body"
+              ],
+              "msg": "Value error, message_sequence exige message_id",
+              "input": {
+                "text": "pastilha",
+                "message_sequence": 1
+              },
+              "ctx": {
+                "error": {}
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload3]",
+    "expected": "Entrada invalida recebe 422 antes de processar",
+    "before": "failed",
+    "before_assertion": "AssertionError: assert 200 == 422\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = post('/test/send', json={'conversation_id': 'synthetic', 'message_id': 'm1', 'message_sequence': -1, 'text': 'pastilha'})\n +      where post = <starlette.testclient.TestClient object at 0x796c5d2af350>.post",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": {
+          "text": "pastilha",
+          "message_sequence": -1,
+          "message_id": "m1",
+          "conversation_id": "synthetic"
+        },
+        "http_status": 422,
+        "obtained": {
+          "detail": [
+            {
+              "type": "greater_than_equal",
+              "loc": [
+                "body",
+                "message_sequence"
+              ],
+              "msg": "Input should be greater than or equal to 0",
+              "input": -1,
+              "ctx": {
+                "ge": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_out_of_order_message_does_not_change_conversation[memory]",
+    "expected": "Mensagem atrasada recebe 409 sem executar o agente",
+    "before": "failed",
+    "before_assertion": "assert 200 == 409\n +  where 200 = <Response [200 OK]>.status_code",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": {
+          "conversation_id": "banca-ab112038b3964384af160dac63f59519",
+          "text": "pastilha",
+          "message_id": "m2",
+          "message_sequence": 2
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-ab112038b3964384af160dac63f59519",
+          "trace_id": "cf7c8d38-b88a-4876-bf90-ae6b9838f141",
+          "message_id": "m2",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-ab112038b3964384af160dac63f59519",
+          "text": "pastilha",
+          "message_id": "m1",
+          "message_sequence": 1
+        },
+        "http_status": 409,
+        "obtained": {
+          "detail": "Mensagem fora de ordem; estado atual da conversa preservado."
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-ab112038b3964384af160dac63f59519",
+          "text": "pastilha",
+          "message_id": "m2",
+          "message_sequence": 2
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-ab112038b3964384af160dac63f59519",
+          "trace_id": "cf7c8d38-b88a-4876-bf90-ae6b9838f141",
+          "message_id": "m2",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      }
+    ]
+  },
+  {
+    "id": "tests.test_banca_idempotency.test_banca_concurrent_duplicates_run_once_and_distinct_turns_serialize[memory]",
+    "expected": "Duplicatas executam uma vez; turnos distintos da mesma conversa executam serialmente",
+    "before": "failed",
+    "before_assertion": "assert (1 == 4)\n +  where 1 = <test_banca_idempotency.CountingUseCase object at 0x796c5d2c54d0>.calls",
+    "after": "passed",
+    "obtained": [
+      {
+        "input": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "text": "pastilha",
+          "message_id": "m1"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "trace_id": "ad4ad141-a34a-493a-9496-f47a9dcc21c3",
+          "message_id": "m1",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "text": "pastilha",
+          "message_id": "m1"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "trace_id": "ad4ad141-a34a-493a-9496-f47a9dcc21c3",
+          "message_id": "m1",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "text": "pastilha",
+          "message_id": "m1"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "trace_id": "ad4ad141-a34a-493a-9496-f47a9dcc21c3",
+          "message_id": "m1",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "text": "pastilha",
+          "message_id": "m1"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "trace_id": "ad4ad141-a34a-493a-9496-f47a9dcc21c3",
+          "message_id": "m1",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "text": "pastilha",
+          "message_id": "m1"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "trace_id": "ad4ad141-a34a-493a-9496-f47a9dcc21c3",
+          "message_id": "m1",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "text": "pastilha",
+          "message_id": "m2"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "trace_id": "36f542cc-45d5-4a81-8f53-4cae59ecb023",
+          "message_id": "m2",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "text": "pastilha",
+          "message_id": "m3"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "trace_id": "9ec2a58a-0f25-49ca-8441-bad509eb16f0",
+          "message_id": "m3",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      },
+      {
+        "input": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "text": "pastilha",
+          "message_id": "m4"
+        },
+        "http_status": 200,
+        "obtained": {
+          "conversation_id": "banca-bd453866cd934ce29037371074e3ffb9",
+          "trace_id": "c39785fe-af26-4166-89a4-56f0f5de69ac",
+          "message_id": "m4",
+          "status": "completed",
+          "stage": "fallback",
+          "reply": "Echo: pastilha",
+          "actions": [],
+          "items": [],
+          "items_text": "",
+          "handoff": {
+            "required": false,
+            "reason": null
+          },
+          "confidence": 0.9
+        }
+      }
+    ]
+  }
+]

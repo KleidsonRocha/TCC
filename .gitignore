@@ -13,6 +13,18 @@ htmlcov/
 Thumbs.db
 .DS_Store
 
+tmp/
+output/
 # Superseded documents kept locally; current guides are versioned under docs/.
 /docker-comm/docs/estrutura.md
 /docker-comm/docs/esqueleto.md
+
+# Local secrets and virtual environments are never delivery artifacts.
+.env
+.env.*
+!**/.env.example
+.venv/
+*.pem
+*.key
+id_rsa
+id_ed25519

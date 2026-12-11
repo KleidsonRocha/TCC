@@ -1,4 +1,6 @@
 import asyncio
+import hashlib
+import json
 import time
 from uuid import uuid4
 
@@ -28,6 +30,10 @@ UNAVAILABLE_MESSAGE = "No momento nao consegui processar sua solicitacao. Tente 
 router = APIRouter(tags=["test"])
 
 
+class OutOfOrderMessageError(Exception):
+    pass
+
+
 async def _renew_lease(
     *,
     store: RedisTurnStore,
@@ -35,11 +41,15 @@ async def _renew_lease(
     trace_id: str,
     settings: Settings,
     worker: asyncio.Task,
+    conversation_key: str,
+    acquired: asyncio.Event,
 ) -> None:
     while True:
         await asyncio.sleep(max(1, settings.turn_lease_seconds // 3))
         try:
             renewed = await store.renew(key, trace_id, settings.turn_lease_seconds)
+            if acquired.is_set():
+                renewed = renewed and await store.renew(conversation_key, trace_id, settings.turn_lease_seconds)
         except Exception:
             worker.cancel()
             raise
@@ -61,9 +71,13 @@ async def _process_turn(
     use_case: ProcessInboundMessageUseCase,
     settings: Settings,
     logger,
+    message_id: str,
+    message_sequence: int | None,
 ) -> None:
     worker = asyncio.current_task()
     assert worker is not None
+    conversation_key = turn_key(source=source, conversation_id=internal_conversation_id, message_id="__conversation_lock__") + ":conversation"
+    acquired = asyncio.Event()
     renewal = asyncio.create_task(
         _renew_lease(
             store=store,
@@ -71,11 +85,21 @@ async def _process_turn(
             trace_id=trace_id,
             settings=settings,
             worker=worker,
+            conversation_key=conversation_key,
+            acquired=acquired,
         )
     )
     started_at = time.perf_counter()
     try:
         try:
+            # Serialize the complete read -> agent -> persist cycle across
+            # processes. Distinct messages must not overwrite the same state.
+            while not await store.claim(conversation_key, trace_id, settings.turn_lease_seconds):
+                await asyncio.sleep(0.05)
+            acquired.set()
+            previous_sequence = await store.get_sequence(conversation_key)
+            if message_sequence is not None and previous_sequence is not None and message_sequence <= previous_sequence:
+                raise OutOfOrderMessageError("Mensagem fora de ordem; estado atual da conversa preservado.")
             result = await use_case.execute(
                 source=source,
                 conversation_id=internal_conversation_id,
@@ -88,6 +112,7 @@ async def _process_turn(
                 conversation_id=conversation_id,
                 trace_id=trace_id,
                 status="completed",
+                message_id=message_id,
                 stage=response_stage(handoff=result.handoff, actions=result.actions),
                 reply=reply_with_options(result.reply, result.actions),
                 actions=result.actions,
@@ -101,6 +126,8 @@ async def _process_turn(
                 "body": response.model_dump(mode="json"),
                 "agent_status": result.agent_status_code,
             }
+            if message_sequence is not None:
+                await store.set_sequence(conversation_key, message_sequence, settings.session_ttl_seconds)
         except AgentTimeoutError:
             outcome = {"http_status": 504, "detail": "Timeout ao consultar o docker-agent."}
         except (AgentUnavailableError, AgentBadResponseError) as exc:
@@ -109,6 +136,8 @@ async def _process_turn(
                 "detail": UNAVAILABLE_MESSAGE,
                 "agent_status": exc.status_code,
             }
+        except OutOfOrderMessageError as exc:
+            outcome = {"http_status": 409, "detail": str(exc)}
         except InvalidMessageError as exc:
             outcome = {"http_status": 400, "detail": str(exc)}
         except asyncio.CancelledError:
@@ -140,6 +169,8 @@ async def _process_turn(
     finally:
         renewal.cancel()
         await asyncio.gather(renewal, return_exceptions=True)
+        if acquired.is_set():
+            await store.release(conversation_key, trace_id)
 
 
 def _start_worker(app, **kwargs) -> None:
@@ -172,6 +203,7 @@ async def send_test_message(
     incoming_conversation_id = (payload.conversation_id or "").strip()
     requested_trace_id = (payload.trace_id or "").strip()
     text = payload.text or ""
+    message_id = payload.message_id or str(uuid4())
     poll_only = bool(requested_trace_id)
     if poll_only:
         trace = await store.get_trace(requested_trace_id)
@@ -206,9 +238,12 @@ async def send_test_message(
         key = turn_key(
             source=source,
             conversation_id=internal_conversation_id,
-            branch_id=branch_id,
-            text=text,
+            message_id=message_id,
         )
+        fingerprint = hashlib.sha256(json.dumps([text, branch_id, payload.message_sequence], ensure_ascii=False).encode("utf-8")).hexdigest()
+        retention = settings.turn_result_ttl_seconds + int(settings.agent_timeout_seconds) * (settings.agent_retry_count + 1) + settings.turn_lease_seconds
+        if not await store.register_message(key, fingerprint, retention):
+            raise HTTPException(status_code=409, detail="message_id ja utilizado com outro conteudo.")
     request.state.conversation_id = conversation_id
     request.state.internal_conversation_id = internal_conversation_id
     started_at = time.perf_counter()
@@ -269,6 +304,8 @@ async def send_test_message(
                         use_case=use_case,
                         settings=settings,
                         logger=logger,
+                        message_id=message_id,
+                        message_sequence=payload.message_sequence,
                     )
                 else:
                     owner = await store.get_owner(key)
@@ -282,6 +319,7 @@ async def send_test_message(
                     trace_id=trace_id or str(uuid4()),
                     status="processing",
                     reply="",
+                    message_id=message_id if not poll_only else None,
                 )
             await asyncio.sleep(min(0.5, remaining))
     finally:

@@ -1,0 +1,14 @@
+{
+  "scope": "Arquivos de texto destinados ao repositório; exclui o histórico Git e o conteúdo de binários e arquivos ZIP.",
+  "inspected_files": 266,
+  "high_confidence_secret_findings": [],
+  "tracked_env_files": [],
+  "local_catalog_role": {
+    "name": "presearch",
+    "superuser": true,
+    "can_modify_aliases": true,
+    "can_modify_rules": true
+  },
+  "production_permissions_verified": false,
+  "data_scope": "Casos de regressão sintéticos, documentos acadêmicos e registros experimentais identificados pelos manifestos."
+}

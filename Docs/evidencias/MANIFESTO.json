@@ -1,0 +1,19 @@
+{
+  "ADAPTACOES_POS_BANCA.md": "dbca3178bc0066077da37611df1fc8dfca3221cb3ac11a03092779e1f09cc082",
+  "evidencias/agent_after.xml": "22dda7e60d4a10cd450ef824f87afa6fd8dd5c2f340b8e4bf87fb326dc53a652",
+  "evidencias/agent_before.xml": "7af4d49c463e516f9b61a6f8efacaf48b5dc1bfbcb4bd6e7389bed634a873a52",
+  "evidencias/agent_new_cases_before.json": "e32de37f5c4e9fe34b17fa9e8db7f2ec810124fe02e42c8632e97364b13bc63a",
+  "evidencias/catalogo.json": "90b08e3f6d25c3f47878e257b2e72917012fcf7273ae7701e0a6dcd5ea8d2a50",
+  "evidencias/comm_after.xml": "ec90b6f80c5c96d6fbeae809ef91e75d9b09d56e1e27178a9d9b39178914abad",
+  "evidencias/comm_before.xml": "d07f5b0a6a25780bf5d9bf96fb7975972ef72eeff39577673b877e780400fd0c",
+  "evidencias/comm_new_cases_before.json": "9523a8a698ee401d10d4234cbb28a58c1ff89cfc3f609586b07a7f81d0170ffe",
+  "evidencias/regressoes.csv": "720da158c46b614daf0aceb0a50c29d878dafba748317aa84939c90cc37fe991",
+  "evidencias/regressoes.json": "eb145f1967dd480e7931561fb39e93815a1bda6eb829d38dc78339203aa8753a",
+  "evidencias/seguranca.json": "f078a1fe035690272cf027a59672d9ffa08354b98d2ad6002d3ec32e24d46964",
+  "evidencias/validacao.json": "6f7cebb646f987b9f430a1d6c3c36cbea37033c1df41efc05b5973f78ac1bfbc",
+  "README.md": "cdf507fd741646691eeede2cecd2a489b23f36c6082ae7844e77fb7c677d711e",
+  "REPRODUCAO.ps1": "320206772ec39eb8a04e9ecf3d5348fb129586e47f098d60b22dcc925123874d",
+  "RESULTADO_TESTES.md": "d1de239c1473f8342b981ffcafef6dd554ff69c7cec6b869e89f635f0ba1ce3d",
+  "TCC_Kleidson.pdf": "3a225c9fb7317c228496fe5da2ad4b7a66b69e855ea080da74c10abea911c756",
+  "TCC_Kleidson.pptx": "e69b916188c56807f25dae29d5ee004c5f7e720e6c04d064fcc40c5d74892864"
+}

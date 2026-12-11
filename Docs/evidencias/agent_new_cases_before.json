@@ -1,0 +1,642 @@
+[
+  {
+    "id": "tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[Preciso de pastilha dianteira para Onix 2018 1.4. Perdao, quero a traseira.-position-rear]",
+    "status": "failed",
+    "seconds": 0.016,
+    "observations": [
+      {
+        "input": "Preciso de pastilha dianteira para Onix 2018 1.4. Perdao, quero a traseira.",
+        "incoming_criteria": null,
+        "searched_criteria": [],
+        "catalog_version": null,
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 9.05,
+          "stage_latency_ms": {
+            "pre_search_validator": 8.93,
+            "response_assembly": 0.09
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "intent_resolution",
+            "prompt": "Encontrei direcoes conflitantes para a mesma peca. Qual lado ou posicao devo considerar?"
+          }
+        ],
+        "handoff": false
+      }
+    ],
+    "assertion": "assert 0 == 1\n +  where 0 = len([])\n +    where [] = <test_banca_regressions.Tools object at 0x7c3f8f571f90>.calls"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[pastilha dianteira Onix 2018 1.4, corrigindo motor 1.0-engine-1.0]",
+    "status": "failed",
+    "seconds": 0.007,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[pastilha dianteira Onix 2018 1.4, na verdade Corsa 2010 1.6-vehicle_model-CORSA]",
+    "status": "passed",
+    "seconds": 0.011,
+    "observations": [
+      {
+        "input": "pastilha dianteira Onix 2018 1.4, na verdade Corsa 2010 1.6",
+        "incoming_criteria": null,
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "CORSA",
+            "vehicle_year": 2018,
+            "engine": "1.4",
+            "side": null,
+            "position": "front",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": null,
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 2.89,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.67,
+            "response_assembly": 0.98,
+            "search_parts": 0.21
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "CORSA",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ],
+    "assertion": null
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[pastilha dianteira Onix 2018 1.4, corrigindo ano 2019-vehicle_year-2019]",
+    "status": "failed",
+    "seconds": 0.01,
+    "observations": [
+      {
+        "input": "pastilha dianteira Onix 2018 1.4, corrigindo ano 2019",
+        "incoming_criteria": null,
+        "searched_criteria": [
+          {
+            "part_query": null,
+            "part_code": "ANO-2019",
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": null,
+            "vehicle_year": 2019,
+            "engine": null,
+            "side": null,
+            "position": null,
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": null,
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 3.72,
+          "stage_latency_ms": {
+            "pre_search_validator": 3.33,
+            "response_assembly": 0.13,
+            "search_parts": 0.21
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": null,
+          "part_code": "ANO-2019",
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": null,
+          "vehicle_year": 2019,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ],
+    "assertion": "AssertionError: assert None == 'pastilhas de freio'\n +  where None = SearchCriteria(part_query=None, part_code='ANO-2019', preferred_product_brand=None, vehicle_brand=None, vehicle_model=... engine=None, side=None, position=None, axle=None, variant=None, fuel=None, transmission=None, abs=None, quantity=None).part_query"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[traseira-position-rear]",
+    "status": "passed",
+    "seconds": 0.008,
+    "observations": [
+      {
+        "input": "traseira",
+        "incoming_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2018,
+            "engine": "1.4",
+            "side": null,
+            "position": "rear",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": null,
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 2.01,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.52,
+            "response_assembly": 0.18,
+            "search_parts": 0.26
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "rear",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ],
+    "assertion": null
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[Perdao, quero a traseira-position-rear]",
+    "status": "passed",
+    "seconds": 0.008,
+    "observations": [
+      {
+        "input": "Perdao, quero a traseira",
+        "incoming_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2018,
+            "engine": "1.4",
+            "side": null,
+            "position": "rear",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": null,
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 2.03,
+          "stage_latency_ms": {
+            "pre_search_validator": 1.39,
+            "response_assembly": 0.44,
+            "search_parts": 0.18
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.4",
+          "side": null,
+          "position": "rear",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ],
+    "assertion": null
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[1.0-engine-1.0]",
+    "status": "failed",
+    "seconds": 0.009,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[2019-vehicle_year-2019]",
+    "status": "failed",
+    "seconds": 0.009,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[Corsa 2010 1.6-vehicle_model-CORSA]",
+    "status": "failed",
+    "seconds": 0.008,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_history_uses_latest_user_correction_and_ignores_assistant",
+    "status": "failed",
+    "seconds": 0.004,
+    "observations": [
+      {
+        "input": "traseira",
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": "1.0",
+          "side": null,
+          "position": "rear",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "context": "Historico sintetico de dois turnos de usuario e um de assistant descrito no teste"
+      }
+    ],
+    "assertion": "AssertionError: assert ('ONIX', 2018, '1.0', 'rear') == ('ONIX', 2019, '1.0', 'rear')\n  \n  At index 1 diff: 2018 != 2019\n  Use -v to get more diff"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_vehicle_change_requires_new_application",
+    "status": "failed",
+    "seconds": 0.009,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_correction_changes_only_active_item_and_invalidates_its_products",
+    "status": "passed",
+    "seconds": 0.007,
+    "observations": [
+      {
+        "input": "traseira",
+        "incoming_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": "front",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [
+          {
+            "part_query": "pastilhas de freio",
+            "part_code": null,
+            "preferred_product_brand": null,
+            "vehicle_brand": null,
+            "vehicle_model": "ONIX",
+            "vehicle_year": 2018,
+            "engine": null,
+            "side": null,
+            "position": "rear",
+            "axle": null,
+            "variant": null,
+            "fuel": null,
+            "transmission": null,
+            "abs": null,
+            "quantity": null
+          }
+        ],
+        "catalog_version": null,
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic",
+            "search_parts"
+          ],
+          "latency_ms": 1.57,
+          "stage_latency_ms": {
+            "pre_search_validator": 0.77,
+            "response_assembly": 0.53,
+            "search_parts": 0.14
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "pastilhas de freio",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": "rear",
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": false
+      }
+    ],
+    "assertion": null
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[burrinho]",
+    "status": "failed",
+    "seconds": 0.01,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[burrinhos]",
+    "status": "failed",
+    "seconds": 0.009,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[cebolao]",
+    "status": "failed",
+    "seconds": 0.008,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[ceboloes]",
+    "status": "failed",
+    "seconds": 0.009,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[cebol\\xe3o]",
+    "status": "failed",
+    "seconds": 0.008,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[cebol\\xf5es]",
+    "status": "failed",
+    "seconds": 0.023,
+    "observations": null,
+    "assertion": "Failed: Unexpected residual LLM"
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_mandatory_engine_is_asked_before_product_search",
+    "status": "passed",
+    "seconds": 0.016,
+    "observations": [
+      {
+        "input": "radiador Onix 2018",
+        "incoming_criteria": null,
+        "searched_criteria": [],
+        "catalog_version": null,
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic_ask"
+          ],
+          "latency_ms": 4.98,
+          "stage_latency_ms": {
+            "pre_search_validator": 4.36,
+            "response_assembly": 0.58
+          },
+          "pre_search_path": "deterministic_ask"
+        },
+        "obtained_criteria": {
+          "part_query": "radiador",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [
+          {
+            "type": "request_info",
+            "key": "engine",
+            "prompt": "Qual a motorizacao do veiculo?",
+            "options": [
+              "1.0",
+              "1.6",
+              "2.0",
+              "Nao sei"
+            ]
+          }
+        ],
+        "handoff": false
+      }
+    ],
+    "assertion": null
+  },
+  {
+    "id": "tests.test_banca_regressions.test_banca_unknown_engine_handoff_preserves_confirmed_context",
+    "status": "passed",
+    "seconds": 0.017,
+    "observations": [
+      {
+        "input": "nao sei a motorizacao",
+        "incoming_criteria": {
+          "part_query": "radiador",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "searched_criteria": [],
+        "catalog_version": null,
+        "tool_trace": {
+          "used_tools": [
+            "pre_search_deterministic"
+          ],
+          "latency_ms": 4.39,
+          "stage_latency_ms": {
+            "pre_search_validator": 4.03,
+            "response_assembly": 0.31
+          },
+          "pre_search_path": "deterministic_bypass"
+        },
+        "obtained_criteria": {
+          "part_query": "radiador",
+          "part_code": null,
+          "preferred_product_brand": null,
+          "vehicle_brand": null,
+          "vehicle_model": "ONIX",
+          "vehicle_year": 2018,
+          "engine": null,
+          "side": null,
+          "position": null,
+          "axle": null,
+          "variant": null,
+          "fuel": null,
+          "transmission": null,
+          "abs": null,
+          "quantity": null
+        },
+        "actions": [],
+        "handoff": true
+      }
+    ],
+    "assertion": null
+  }
+]

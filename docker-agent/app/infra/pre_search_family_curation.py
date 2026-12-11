@@ -29,6 +29,7 @@ def curate_catalog(catalog: PreSearchCatalog, concepts: list[dict], decisions: l
                    'needs_engine', 'needs_variant', 'needs_title_identity')
     rules = {field: set(getattr(catalog, field)) for field in rule_fields}
     title_patterns = dict(catalog.family_title_patterns)
+    unreviewed = set(catalog.unreviewed_families)
     for row in concepts:
         family = row['family_key']
         if family not in patterns and not row['aliases'] and not row['source_families']:
@@ -38,6 +39,9 @@ def curate_catalog(catalog: PreSearchCatalog, concepts: list[dict], decisions: l
         for source in row['source_families']:
             if source == family:
                 continue
+            if source in unreviewed:
+                unreviewed.add(family)
+                unreviewed.discard(source)
             patterns[family].update(patterns.pop(source, set()))
             scopes.setdefault(family, set()).update(scopes.pop(source, set()))
             for field in rule_fields:
@@ -52,6 +56,8 @@ def curate_catalog(catalog: PreSearchCatalog, concepts: list[dict], decisions: l
                 rules[field].add(family)
             elif value is False:
                 rules[field].discard(family)
+        if all(row.get(field) is not None for field in rule_fields[:-1]):
+            unreviewed.discard(family)
     ambiguous = set(catalog.ambiguous_part_aliases)
     for row in decisions:
         alias, family = row['alias_normalized'], row['family_key']
@@ -74,4 +80,5 @@ def curate_catalog(catalog: PreSearchCatalog, concepts: list[dict], decisions: l
         aliases.difference_update(ambiguous)
     return replace(catalog, part_patterns=[(key, tuple(sorted(aliases))) for key, aliases in sorted(patterns.items()) if aliases],
         part_family_ids={key: sorted(pairs) for key, pairs in scopes.items()},
-        family_title_patterns=title_patterns, ambiguous_part_aliases=ambiguous, **rules)
+        family_title_patterns=title_patterns, ambiguous_part_aliases=ambiguous,
+        unreviewed_families=unreviewed, **rules)

@@ -1,5 +1,21 @@
 # Progresso Do Projeto
 
+## Revisao Pos-Banca Preparada Localmente Em 11/12/2026
+
+Correcoes substituem atributos e invalidam candidatos antigos do item ativo.
+Gateway usa message_id, serializa conversas no Redis e aceita sequencia de
+origem. Burrinho/cebolao permanecem ambiguos. Familias sem regra explicita sao
+bloqueadas; foram encontradas 29 lacunas no CSV e no banco local.
+
+Suites antes/depois, integracao Redis/PostgreSQL, telemetria e privacidade em
+[validacao.json](../../Docs/evidencias/validacao.json) e
+[adaptacoes](../../Docs/ADAPTACOES_POS_BANCA.md). Preview de catalogo terminou
+com rollback; a conferencia historica validou 64 arquivos do manifesto.
+A selecao dry-run de 250 cenarios/451 turnos nao representa nova inferencia.
+Nenhum commit, push, deploy ou alteracao persistente do catalogo foi feito.
+Ativacao, ID do canal, curadoria e permissoes remotas continuam no [TODO](TODO.md).
+
+
 ## Material Local Movido Para Tmp Em 19/10/2026
 
 - A pedido do usuario, a pasta `Documents/` da raiz foi movida integralmente

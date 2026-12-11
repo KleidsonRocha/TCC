@@ -1,5 +1,21 @@
 ﻿# TODO - Proximas Entregas Do Produto (docker-agent)
 
+## Aceite E Ativacao Pos-Banca (11/12/2026)
+
+- [ ] Autor avaliar diff, artigo/slides e evidencias em ../../Docs/.
+- [ ] Curar as 29 familias sem regra explicita, com responsavel, origem e testes
+  antes de liberar pesquisa; lista em ../../Docs/evidencias/catalogo.json.
+- [ ] Provisionar privilegios adequados em producao: conta local presearch e
+  superusuaria. Separar manutencao de catalogo de runtime/revisao.
+- [ ] Conferir editores/protecao de branch no Forge; publicar depois do aceite.
+  A sessao pediu expressamente nenhum commit.
+- [ ] Aplicar catalogo apos backup/preview, rebuildar servicos, mapear message_id
+  real no Omni/Convert e validar correcao, reenvio e ordem no canal.
+- [ ] Reexecutar baterias longas de inferencia no mesmo snapshot/modelo apos aceite.
+- [ ] Coletar telemetria real; instrumentacao e agregador locais implementados,
+  sem alegacao de ganho de latencia ou uso da LLM em producao.
+
+
 Este arquivo contem somente trabalho pendente. Entregas concluidas, evidencias e decisoes ficam em [HISTORICO.md](HISTORICO.md), [PROGRESS.md](PROGRESS.md) e [DECISIONS.md](DECISIONS.md).
 
 Revisado em 19/10/2026. A ordem abaixo prioriza avaliacao comercial, correcoes deterministicas e operacao. O experimento LoRA foi executado sem ganho global na configuracao avaliada; nova adaptacao e publicacao ficam em Hipoteses Adiadas, conforme [DECISIONS.md](DECISIONS.md#46-adiar-nova-adaptacao-do-modelo-apos-o-experimento-lora).

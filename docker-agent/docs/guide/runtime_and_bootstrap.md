@@ -1,5 +1,14 @@
 # Runtime E Bootstrap
 
+## Versao E Revisao Pos-Banca
+
+python -m scripts.catalog.validate_catalog_sources confere fontes e exporta
+requisitos, lacunas e checksums com --output. O loader registra hash do catalogo
+carregado; familias sem regra explicita nao liberam busca ate curadoria.
+Aliases populares ambiguos pedem componente/funcao. Alterar CSV nao atualiza
+sozinho banco existente. A revisao de 11/12/2026 fez somente preview com rollback.
+
+
 ## Objetivo
 
 Este guia resume como o ambiente sobe, como o catalogo deterministico nasce no Postgres e quais arquivos formam o runtime minimo do projeto.
@@ -65,7 +74,7 @@ Uso pratico:
   bootstrap liga cada registro correspondente em `pre_search_model.brand_id`
   ao registro de `pre_search_brand`
 - qualquer mudanca estrutural de catalogo deve ser refletida no SQL consolidado e nos CSVs de bootstrap
-- para reaplicar o catalogo, o fluxo padrao do projeto e recriar o volume do Postgres
+- para reaplicar aliases/regras em volume existente, usar o atualizador transacional com preview; nao recriar volumes
 
 O vinculo modelo→montadora faz parte do proprio `pre_search_init.sql`; nao
 existe SQL auxiliar nem dependencia de ordem entre arquivos. Reiniciar o

@@ -102,6 +102,7 @@ Request:
 {
   "source": "generic",
   "conversation_id": "conv-001",
+  "message_id": "mensagem-origem-001",
   "text": "Preciso de bandeja da EcoSport 2008",
   "branch_id": 1
 }
@@ -124,11 +125,14 @@ Response:
 }
 ```
 
-O mesmo `POST /test/send` tambem recupera uma solicitacao em andamento ou
-concluida. Use o mesmo `source`, `conversation_id`, `branch_id` e `text` em cada
-repeticao. O `conversation_id` precisa vir da sala da Convert e permanecer
-estavel; se for omitido, a API gera um novo ID e nao consegue reconhecer a
-repeticao pelo texto. A chave inclui o texto com espacos e maiusculas normalizados.
+O mesmo `POST /test/send` recupera um turno pelo `message_id` original, junto
+com `source` e `conversation_id` estaveis. Textos identicos com IDs diferentes
+sao turnos diferentes. Reutilizar um ID com texto, filial ou sequencia diferentes
+retorna HTTP 409. Nao normalize nem gere outro ID em uma tentativa de reenvio.
+O Streamlit gera um UUID por envio e o preserva durante as consultas.
+Clientes legados sem `message_id` recebem um novo ID por chamada: para consultar
+o processamento devem usar `trace_id`. Configure o ID real da mensagem no
+Omni/Convert; o nome da variavel depende do contrato disponibilizado pelo canal.
 
 Quando a Convert nao preserva `$last_message` apos a espera, mapeie tambem
 `$.trace_id` para uma variavel (por exemplo, `$turno_ia`). No POST de repeticao,
@@ -158,10 +162,10 @@ O servidor inicia uma unica chamada ao agent e espera ate `TURN_WAIT_SECONDS`
 ```
 
 O processamento continua apos a resposta HTTP ou desconexao do cliente. Um
-POST repetido pelo mesmo texto ou pelo `trace_id` aguarda novamente ate 35 s;
+POST repetido pelo mesmo `message_id` ou pelo `trace_id` aguarda novamente ate 35 s;
 se o resultado ja estiver pronto,
 retorna a resposta original imediatamente, com o mesmo `trace_id`. O resultado
-fica disponivel por `TURN_RESULT_TTL_SECONDS` (300 s por padrao) apos a
+fica disponivel por `TURN_RESULT_TTL_SECONDS` (86400 s por padrao) apos a
 conclusao. O bloqueio de processamento usa uma concessao renovada no Redis;
 se o processo morrer, a concessao expira e uma nova chamada pode reiniciar o
 trabalho. Falhas do agent retornam o mesmo erro HTTP armazenado durante a
@@ -170,8 +174,18 @@ janela de retencao.
 Na Convert, trate `status=processing` antes de enviar `reply`: aguarde e repita
 o POST com os mesmos dados. Envie `reply` apenas quando `status=completed`.
 Um timeout de 40 s no bloco HTTP pode continuar como caminho de recuperacao.
-Sem um identificador proprio da mensagem, dois textos iguais na mesma sala e
-filial enviados dentro da janela de 5 minutos podem compartilhar o resultado.
+Cada conversa possui tambem uma concessao Redis renovada durante todo o ciclo
+de leitura, chamada ao agente e persistencia, impedindo sobrescrita por turnos
+concorrentes. `message_sequence` opcional deve ser um inteiro crescente fornecido
+pela origem; uma mensagem atrasada (menor ou igual a ultima sequencia concluida)
+retorna 409 sem chamar o agente. Sem sequencia de origem, vale a ordem de aquisicao
+da concessao; IDs opacos sozinhos nao revelam a ordem de envio.
+
+A deduplicacao vale durante a retencao configurada. Apos expirar o resultado, o
+mesmo ID pode ser processado novamente. Falha do worker entre um efeito externo
+e a gravacao do resultado nao oferece garantia global de exactly-once. Retries
+HTTP automaticos ao agente ficam limitados a falhas de conexao anteriores ao envio;
+resposta 502/503 e falha de leitura nao repetem inferencia automaticamente.
 
 ### Etapa conversacional para a Convert
 

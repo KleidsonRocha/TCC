@@ -61,6 +61,7 @@ def test_runner_builds_contracts_for_agent_and_comm() -> None:
         "conversation_id": f"eval-{item.scenario_id}",
         "text": current_turn.message,
         "branch_id": 1,
+        "message_id": "trace",
     }
 
     isolated = runner.build_payload(

@@ -1,5 +1,12 @@
 # Mapa Da Documentacao
 
+## Entrega Final Pos-Banca
+
+A [entrega final de 11/12/2026](../../Docs/README.md) reune artigo, apresentacao,
+casos, comparacoes, comandos e manifestos. Resultados novos permanecem separados
+dos experimentos historicos do artigo.
+
+
 Esta pasta foi reorganizada para manter menos arquivos, com foco no que e operacional, atual e util para banca, manutencao e evolucao do projeto.
 
 ## Leitura Recomendada

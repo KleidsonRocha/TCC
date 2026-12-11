@@ -200,3 +200,19 @@ fica fora do Git. O bootstrap local esta em `db/init/pre_search_init.sql`.
 Os dois CSVs gzip do fallback v2 ficam no Git LFS; manifestos e SHA-256
 permanecem versionados no Git comum. Execute `git lfs pull` antes de iniciar
 um banco novo. Detalhes em [operacao](docs/guide/operational_commands.md#busca-erp-v2-e-snapshot-local).
+
+
+## Revisao Pos-Banca
+
+A entrega local de 11/12/2026 esta em [Docs/](../Docs/README.md), incluindo
+artigo, apresentacao, relatorios e comandos. A revisao corrige substituicao de
+atributos, isola o item ativo, governa termos populares ambiguos e bloqueia
+familias sem regra explicita. A telemetria relaciona caminho e latencia ao
+hash do catalogo carregado. Validacao offline:
+
+```bash
+python -m scripts.catalog.validate_catalog_sources --output .tmp/eval/catalogo.json
+```
+
+A ativacao em banco existente usa o atualizador transacional com preview e
+revisao antes de `--apply`. Nao recrie volumes para aplicar apenas aliases/regras.

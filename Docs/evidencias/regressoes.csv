@@ -1,0 +1,29 @@
+id,expected,before,after
+"tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[Preciso de pastilha dianteira para Onix 2018 1.4. Perdao, quero a traseira.-position-rear]",Substituir somente o atributo corrigido e pesquisar uma vez com a aplicacao final,failed,passed
+"tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[pastilha dianteira Onix 2018 1.4, corrigindo motor 1.0-engine-1.0]",Substituir somente o atributo corrigido e pesquisar uma vez com a aplicacao final,failed,passed
+"tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[pastilha dianteira Onix 2018 1.4, na verdade Corsa 2010 1.6-vehicle_model-CORSA]",Substituir somente o atributo corrigido e pesquisar uma vez com a aplicacao final,passed,passed
+"tests.test_banca_regressions.test_banca_inline_correction_replaces_one_attribute[pastilha dianteira Onix 2018 1.4, corrigindo ano 2019-vehicle_year-2019]",Substituir somente o atributo corrigido e pesquisar uma vez com a aplicacao final,failed,passed
+tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[traseira-position-rear],A resposta curta substitui o campo do item ativo sem restaurar historico antigo,passed,passed
+"tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[Perdao, quero a traseira-position-rear]",A resposta curta substitui o campo do item ativo sem restaurar historico antigo,passed,passed
+tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[1.0-engine-1.0],A resposta curta substitui o campo do item ativo sem restaurar historico antigo,failed,passed
+tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[2019-vehicle_year-2019],A resposta curta substitui o campo do item ativo sem restaurar historico antigo,failed,passed
+tests.test_banca_regressions.test_banca_short_correction_replaces_state_and_old_history[Corsa 2010 1.6-vehicle_model-CORSA],A resposta curta substitui o campo do item ativo sem restaurar historico antigo,failed,passed
+tests.test_banca_regressions.test_banca_history_uses_latest_user_correction_and_ignores_assistant,Usar ano/motor mais recentes do usuario; ignorar fatos do assistant,failed,passed
+tests.test_banca_regressions.test_banca_vehicle_change_requires_new_application,Solicitar nova aplicacao sem herdar ano/motor do veiculo anterior,failed,passed
+tests.test_banca_regressions.test_banca_correction_changes_only_active_item_and_invalidates_its_products,Invalidar produtos somente do item ativo e preservar o irmao,passed,passed
+tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[burrinho],Perguntar componente e funcao sem pesquisar nem chamar a LLM,failed,passed
+tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[burrinhos],Perguntar componente e funcao sem pesquisar nem chamar a LLM,failed,passed
+tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[cebolao],Perguntar componente e funcao sem pesquisar nem chamar a LLM,failed,passed
+tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[ceboloes],Perguntar componente e funcao sem pesquisar nem chamar a LLM,failed,passed
+tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[cebol\xe3o],Perguntar componente e funcao sem pesquisar nem chamar a LLM,failed,passed
+tests.test_banca_regressions.test_banca_popular_terms_ask_before_search_or_llm[cebol\xf5es],Perguntar componente e funcao sem pesquisar nem chamar a LLM,failed,passed
+tests.test_banca_regressions.test_banca_mandatory_engine_is_asked_before_product_search,Perguntar motorizacao antes da pesquisa,passed,passed
+tests.test_banca_regressions.test_banca_unknown_engine_handoff_preserves_confirmed_context,Encaminhar sem repetir pergunta e preservar contexto confirmado,passed,passed
+tests.test_banca_idempotency.test_banca_same_text_distinct_ids_are_two_turns_and_replay_is_cached[memory],Dois IDs distintos geram dois turnos; replay retorna o mesmo trace; conflito recebe 409,failed,passed
+tests.test_banca_idempotency.test_banca_legacy_messages_without_id_are_distinct_turns[memory],Sem ID cada chamada inicia turno distinto,failed,passed
+tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload0],Entrada invalida recebe 422 antes de processar,failed,passed
+tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload1],Entrada invalida recebe 422 antes de processar,failed,passed
+tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload2],Entrada invalida recebe 422 antes de processar,failed,passed
+tests.test_banca_idempotency.test_banca_invalid_message_identity_is_rejected[memory-payload3],Entrada invalida recebe 422 antes de processar,failed,passed
+tests.test_banca_idempotency.test_banca_out_of_order_message_does_not_change_conversation[memory],Mensagem atrasada recebe 409 sem executar o agente,failed,passed
+tests.test_banca_idempotency.test_banca_concurrent_duplicates_run_once_and_distinct_turns_serialize[memory],Duplicatas executam uma vez; turnos distintos da mesma conversa executam serialmente,failed,passed

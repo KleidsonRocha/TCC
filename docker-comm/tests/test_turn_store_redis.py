@@ -15,27 +15,12 @@ from app.main import create_app
 from app.infra.turn_store_redis import RedisTurnStore, turn_key
 
 
-def test_turn_key_uses_current_message_and_normalized_identity() -> None:
-    first = turn_key(
-        source="whatsapp",
-        conversation_id="whatsapp:room-1",
-        branch_id=1,
-        text="  Freio   Onix 2010 ",
-    )
-    same_message = turn_key(
-        source="whatsapp",
-        conversation_id="whatsapp:room-1",
-        branch_id=1,
-        text="freio onix 2010",
-    )
-    different_message = turn_key(
-        source="whatsapp",
-        conversation_id="whatsapp:room-1",
-        branch_id=1,
-        text="freio onix 2012",
-    )
-    assert first == same_message
-    assert first != different_message
+def test_turn_key_uses_source_message_id_and_conversation() -> None:
+    identity = dict(source="whatsapp", conversation_id="whatsapp:room-1", message_id="m1")
+    assert turn_key(**identity) == turn_key(**identity)
+    assert turn_key(**identity) != turn_key(**{**identity, "message_id": "m2"})
+    assert turn_key(**identity) != turn_key(**{**identity, "source": "web"})
+    assert turn_key(**identity) != turn_key(**{**identity, "conversation_id": "room-2"})
 
 
 @pytest.mark.skipif(
@@ -100,7 +85,7 @@ def test_http_retries_share_background_work_with_real_redis() -> None:
     app = create_app(settings_override=settings)
     app.dependency_overrides[get_process_inbound_message_use_case] = lambda: use_case
     request = {
-        "source": "whatsapp",
+        "source": "whatsapp", "message_id": "integration-message-1",
         "conversation_id": f"integration-{uuid4().hex}",
         "text": "Freio Onix 2010",
         "branch_id": 1,

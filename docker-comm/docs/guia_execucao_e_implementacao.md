@@ -79,6 +79,7 @@ Content-Type: application/json
   "source": "generic",
   "conversation_id": "conv-001",
   "text": "Preciso de bandeja da EcoSport 2008",
+  "message_id": "id-unico-da-mensagem-no-canal",
   "branch_id": 1
 }
 ```
@@ -258,3 +259,15 @@ Causa:
 - Docker Desktop/daemon nao iniciado
 Solucao:
 - Abrir Docker Desktop e aguardar `Engine running`
+
+
+## Revisao Pos-Banca De 11/12/2026
+
+O contrato de repeticao usa `message_id` (por mensagem), `conversation_id`
+(por sala) e `source` (por origem). Veja o [contrato vigente](../README.md).
+IDs diferentes permitem textos repetidos; o mesmo ID recupera o mesmo turno
+na janela de retencao. `trace_id` consulta um processamento ja iniciado.
+`message_sequence`, quando fornecido pela origem, impede que mensagens atrasadas
+sobrescrevam o estado. O gateway serializa turnos por conversa no Redis.
+O mapeamento real da variavel de mensagem na Convert exige verificacao no canal;
+nao se deduz o ID pelo texto nem pelo horario local de recepcao.

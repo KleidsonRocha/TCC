@@ -40,12 +40,11 @@ class HttpAgentClient(AgentClient):
                 # times out. Retrying can submit the same conversation turn twice.
                 raise AgentTimeoutError("Timeout while calling docker-agent.") from exc
             except httpx.RequestError as exc:
-                if attempt < self._max_attempts - 1:
+                # Retry only a connection failure known to precede dispatch.
+                if isinstance(exc, httpx.ConnectError) and attempt < self._max_attempts - 1:
                     continue
                 raise AgentUnavailableError("Could not reach docker-agent.") from exc
 
-            if response.status_code in (502, 503) and attempt < self._max_attempts - 1:
-                continue
             if response.status_code >= 500:
                 raise AgentUnavailableError(
                     f"docker-agent returned {response.status_code}.",
